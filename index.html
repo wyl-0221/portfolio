@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="王右琳的交互设计与 UI/UX 实习作品集，收录产品设计、网页交互、创意编程与数字媒体实践。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="Spatial Design Archive · 王右琳" />
+    <meta property="og:description" content="交互设计与 UI/UX 实习作品集。浏览八个项目的设计过程、界面与真实作品。" />
+    <meta property="og:image" content="/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Spatial Design Archive，王右琳的交互设计作品集及三张项目样张" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Spatial Design Archive</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <section id="local-file-help" hidden>
+      <h1>Spatial Design Archive</h1>
+      <p>作品集需要通过本地服务器打开。在 Portfolio 文件夹运行 <code>npm run dev</code>，然后访问终端显示的地址。</p>
+      <p><a href="http://127.0.0.1:5173/">打开本地预览</a></p>
+    </section>
+    <script>
+      if (location.protocol === 'file:') {
+        document.getElementById('local-file-help').hidden = false;
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

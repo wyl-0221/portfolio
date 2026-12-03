@@ -1,0 +1,121 @@
+.paper-material {
+  --paper-mask: url('/textures/paper/edges/print-trim.png');
+  --paper-shadow-image: url('/textures/paper/edges/print-trim-shadow.webp');
+  --paper-grain-image: url('/textures/paper/surfaces/print-grain.webp');
+  --paper-grain-strength: 0.27;
+  --paper-shadow-strength: 0.83;
+  --paper-dark: none;
+  --paper-light: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.paper-material[data-edge='torn-slip'] {
+  --paper-mask: url('/textures/paper/edges/torn-slip.png');
+  --paper-shadow-image: url('/textures/paper/edges/torn-slip-shadow.webp');
+  --paper-grain-image: url('/textures/paper/surfaces/torn-stock.webp');
+  --paper-grain-strength: 0.53;
+}
+
+.paper-material[data-edge='vellum-deckle'] {
+  --paper-mask: url('/textures/paper/edges/vellum-deckle.png');
+  --paper-shadow-image: url('/textures/paper/edges/vellum-deckle-shadow.webp');
+  --paper-grain-image: url('/textures/paper/surfaces/vellum-grain.webp');
+  --paper-grain-strength: 0.41;
+  --paper-shadow-strength: 0.36;
+  --paper-dark: url('/textures/paper/relief/vellum-dark.webp');
+  --paper-light: url('/textures/paper/relief/vellum-light.webp');
+}
+
+.paper-material[data-edge='study-curl'] {
+  --paper-mask: url('/textures/paper/edges/study-curl.png');
+  --paper-shadow-image: url('/textures/paper/edges/study-curl-shadow.webp');
+  --paper-grain-image: url('/textures/paper/surfaces/folded-stock.webp');
+  --paper-grain-strength: 0.4;
+  --paper-shadow-strength: 0.93;
+  --paper-dark: url('/textures/paper/relief/curl-dark.webp');
+  --paper-light: url('/textures/paper/relief/curl-edge.svg'), url('/textures/paper/relief/curl-light.webp');
+}
+
+.paper-material[data-edge='folded-label'] {
+  --paper-mask: url('/textures/paper/edges/folded-label.png');
+  --paper-shadow-image: url('/textures/paper/edges/folded-label-shadow.webp');
+  --paper-grain-image: url('/textures/paper/surfaces/torn-stock.webp');
+  --paper-grain-strength: 0.46;
+  --paper-dark: url('/textures/paper/relief/label-dark.webp');
+  --paper-light: url('/textures/paper/relief/label-light.webp');
+}
+
+.paper-material[data-edge='draft-tear'] {
+  --paper-mask: url('/textures/paper/edges/draft-tear.png');
+  --paper-shadow-image: url('/textures/paper/edges/draft-tear-shadow.webp');
+  --paper-grain-image: url('/textures/paper/surfaces/folded-stock.webp');
+  --paper-grain-strength: 0.51;
+  --paper-dark: url('/textures/paper/relief/draft-dark.webp');
+  --paper-light: url('/textures/paper/relief/draft-light.webp');
+}
+
+.paper-material.paper-backing {
+  inset: 2px -7px -3px 8px;
+  z-index: -2;
+  transform: rotate(-1.65deg);
+  --paper-fill: var(--color-secondary-surface);
+}
+
+.paper-contact-shadow {
+  position: absolute;
+  inset: -9%;
+  background: var(--paper-shadow-image) center / 100% 100% no-repeat;
+  opacity: var(--paper-shadow-strength);
+  transition: opacity 240ms var(--ease-standard), transform 240ms var(--ease-standard);
+}
+
+.paper-surface,
+.paper-grain,
+.paper-relief,
+.paper-relief::before,
+.paper-relief::after {
+  position: absolute;
+  inset: 0;
+}
+
+.paper-surface {
+  isolation: isolate;
+  background-color: var(--paper-fill, var(--color-content-surface));
+  mask: var(--paper-mask) center / 100% 100% no-repeat;
+  mask-mode: alpha;
+}
+
+.paper-grain {
+  background: var(--paper-grain-image) center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: var(--paper-grain-strength);
+}
+
+.paper-relief::before,
+.paper-relief::after {
+  content: '';
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.paper-relief::before { background-image: var(--paper-dark); mix-blend-mode: multiply; }
+.paper-relief::after { background-image: var(--paper-light); mix-blend-mode: screen; }
+
+.contact-sheet { overflow: clip; }
+
+@media (hover: hover) {
+  .contact-sheet .project-exhibit:hover .paper-contact-shadow,
+  .spatial-canvas[data-dragging='false'][data-focusing='false'] .project-exhibit:hover .paper-contact-shadow,
+  .spatial-canvas .archive-fragment[data-paper='detail'][data-related='true'] .paper-contact-shadow {
+    transform: translate(0.6px, 1.5px) scale(1.014, 1.027);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-contact-shadow { transition: none; }
+}

@@ -1,0 +1,124 @@
+.exhibit-preview {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+}
+.exhibit-preview-print {
+  display: grid;
+  padding: 5px;
+  border: 1px solid #cfc8b6;
+  background: var(--color-content-surface);
+}
+.exhibit-preview-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+[data-preview='roam'] .exhibit-preview {
+  inset: 3% auto auto 29%;
+  width: 69%;
+  transform: translate(0, 0) rotate(-2deg);
+  transition: transform 285ms cubic-bezier(.2,.75,.28,1), opacity 145ms ease-out;
+}
+[data-preview='tact-90'] .exhibit-preview {
+  inset: 9% 4% auto auto;
+  display: grid;
+  grid-template-columns: 1fr 0.68fr;
+  gap: 4px;
+  width: 40%;
+  transform: translate(0, 0) rotate(0);
+  transition: transform 330ms cubic-bezier(.22,.65,.28,1), opacity 160ms ease-out;
+}
+[data-preview='tact-90'] .exhibit-preview-print { aspect-ratio: 1; background: #e8e4d6; }
+[data-preview='tact-90'] .exhibit-preview-print:last-child { transform: rotate(7deg) translateY(12%); }
+[data-preview='maritime-silk-road'] .exhibit-preview {
+  inset: 3% auto auto 4%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  width: 88%;
+  padding: 4px;
+  background: #343733;
+  transform: translateY(0);
+  transition: transform 360ms cubic-bezier(.27,.79,.31,1), opacity 180ms ease-out;
+}
+[data-preview='maritime-silk-road'] .exhibit-preview-print { padding: 0; border: 0; }
+
+[data-preview='elevator-negotiation'] .exhibit-preview {
+  inset: 23% auto auto 6%;
+  display: grid;
+  gap: 6px;
+  width: 72%;
+  transform: translateX(0);
+  transition: transform 315ms cubic-bezier(.22,.65,.28,1), opacity 170ms ease-out;
+}
+[data-preview='elevator-negotiation'] .exhibit-preview-print:last-child {
+  transform: translate(-7%, -11%) rotate(-6deg);
+}
+
+:is([data-preview='morphe'], [data-preview='lugou-bridge-lions']) .exhibit-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  opacity: calc(var(--drawer-open, 0) * var(--archive-context, 1));
+  transition: opacity 160ms ease-out;
+}
+:is([data-preview='morphe'], [data-preview='lugou-bridge-lions']) .exhibit-preview-print {
+  box-shadow: 1px 3px 7px rgb(53 45 33 / 19%);
+  transform: translate(calc(var(--drawer-open, 0) * var(--pull-x, 0%)),
+    calc(var(--drawer-open, 0) * var(--pull-y, 0%))) rotate(calc(var(--drawer-open, 0) * var(--pull-angle)));
+  transition: transform 340ms cubic-bezier(.23,.65,.31,1);
+}
+[data-preview='morphe'] .exhibit-preview {
+  inset: auto 8% 10% 12%;
+}
+[data-preview='morphe'] .exhibit-preview-print {
+  aspect-ratio: 1.62;
+  --pull-y: 87%;
+  --pull-angle: -3deg;
+}
+[data-preview='morphe'] .exhibit-preview-print:last-child {
+  --pull-y: 101%;
+  --pull-angle: 2deg;
+}
+[data-preview='lugou-bridge-lions'] .exhibit-preview {
+  inset: 10% auto auto 7%;
+  width: 85%;
+}
+[data-preview='lugou-bridge-lions'] .exhibit-preview-print {
+  aspect-ratio: 0.76;
+  --pull-x: -104%;
+  --pull-angle: -5deg;
+}
+[data-preview='lugou-bridge-lions'] .exhibit-preview-print:last-child {
+  --pull-x: -178%;
+  --pull-y: 55%;
+  --pull-angle: 3deg;
+}
+
+.spatial-canvas[data-dragging='false'][data-focusing='false']
+  :is([data-preview='morphe'], [data-preview='lugou-bridge-lions']):has(> .paper-face:focus-visible) {
+  --drawer-open: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview]:hover { z-index: 5; }
+  .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview]:hover .exhibit-preview { opacity: var(--archive-context); }
+  .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview='roam']:hover .exhibit-preview { transform: translate(25%, -35%) rotate(4deg); }
+  .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview='tact-90']:hover .exhibit-preview { transform: translate(41%, -18%) rotate(-7deg); }
+  .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview='maritime-silk-road']:hover .exhibit-preview { transform: translateY(-61%) rotate(1.5deg); }
+  .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview='elevator-negotiation']:hover .exhibit-preview { transform: translateX(-59%) rotate(-5deg); }
+  .spatial-canvas[data-dragging='false'][data-focusing='false']
+    :is([data-preview='morphe'], [data-preview='lugou-bridge-lions']):hover {
+    --drawer-open: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibit-preview { transition-duration: 0s !important; }
+  :is([data-preview='morphe'], [data-preview='lugou-bridge-lions']) .exhibit-preview-print { transition: none; }
+}
