@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import type { CSSProperties, MouseEvent, FocusEvent, KeyboardEvent, RefObject } from 'react';
-import { exhibits, fragments, labRegion, previewMedia } from '../../../data/explorer';
+import { exhibits, fragments, labRegion, previewMedia, overviewFragments } from '../../../data/explorer';
 import type { WorldRect } from '../../../data/explorer';
 import { projects } from '../../../data/projects';
 import type { ProjectCover } from '../../../data/types';
@@ -47,11 +47,13 @@ const PaperCollection = memo(function PaperCollection({ spatial, selected, relat
         const project = projects.find(({ slug }) => slug === item.slug);
         if (!project) return null;
         const preview = spatial ? previewMedia[item.slug] : undefined;
+        const insets = spatial ? item.insetMedia ?? (item.variant === 'film-strip' ? preview?.slice(0, 2) : undefined) : undefined;
 
         const content = (
           <>
             <PaperMaterial edge="print-trim" />
             <ExhibitMedia media={item.media ?? [project.cover]} />
+            {insets?.map((cover) => <span className="exhibit-inset" key={cover.src}><ProjectMedia cover={cover} eager /></span>)}
             <span className="exhibit-caption">
               {item.paper === 'proof' && <PaperMaterial edge="torn-slip" />}
               {item.paper === 'scene' && <PaperMaterial edge="folded-label" />}
@@ -64,13 +66,13 @@ const PaperCollection = memo(function PaperCollection({ spatial, selected, relat
         return (
           <article
             key={item.id} className="paper-item project-exhibit" data-paper={item.paper}
-            data-exhibit-id={item.id} data-selected={selected === item.id}
+            data-variant={item.variant} data-exhibit-id={item.id} data-selected={selected === item.id}
             data-project-id={item.slug}
             data-preview={preview ? item.slug : undefined}
             data-opening-exhibit={item.opening === false ? undefined : ''}
             style={placement(item.rect, item.angle, item.depth)}
           >
-            {preview && <span className="exhibit-preview" aria-hidden="true">
+            {preview && item.variant !== 'film-strip' && <span className="exhibit-preview" aria-hidden="true">
               {preview.map((cover) => <span className="exhibit-preview-print" key={cover.src}>
                 <ProjectMedia cover={cover} eager />
               </span>)}
@@ -84,7 +86,7 @@ const PaperCollection = memo(function PaperCollection({ spatial, selected, relat
       {spatial && fragments.map((item) => (
         <figure
           key={item.id} className="paper-item archive-fragment" data-paper={item.paper} data-exhibit-id={item.id}
-          data-project-id={item.projectId} data-related={item.projectId === related}
+          data-overview={overviewFragments.has(item.id) || undefined} data-project-id={item.projectId} data-related={item.projectId === related}
           style={placement(item.rect, item.angle, item.depth)}
         >
           <div className="paper-face">
@@ -156,7 +158,7 @@ export function SpatialCanvas({ spatial, headingRef, controller, selected, relat
       className="spatial-canvas" aria-labelledby="archive-title" aria-describedby="canvas-keys"
       ref={surface} tabIndex={0} data-dragging={dragging} data-focusing={!!selected}
       data-scale={zoomBand(camera.zoom)} style={{
-        '--archive-context': clamp((camera.zoom - 0.42) / 0.33, 0, 1),
+        '--archive-context': clamp((camera.zoom - 0.74) / 0.18, 0, 1),
         '--archive-detail': clamp((camera.zoom - 1.38) / 0.22, 0, 1),
       } as CSSProperties}
       onClick={activate} onFocus={reveal} onKeyDown={onKeyboard}

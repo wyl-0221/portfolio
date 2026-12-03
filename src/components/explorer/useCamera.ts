@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { WorldRect } from '../../../data/explorer';
-import { worldBounds } from '../../../data/explorer';
-import { centerOf, clamp, constrain, fitCamera, initialCamera, maxZoom, minZoom, panCamera, viewportRect, zoomAround } from './camera';
+import { overviewBounds, worldBounds } from '../../../data/explorer';
+import { centerOf, clamp, constrain, fitCamera, initialCamera, maxZoom, minZoom, openingCamera, panCamera, viewportRect, zoomAround } from './camera';
 import type { Camera, Point, Viewport } from './camera';
 
 type PointerSample = Point & { start: Point };
@@ -14,6 +14,7 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 export function useCamera(active: boolean) {
   const surface = useRef<HTMLElement>(null);
   const viewRef = useRef<Viewport>({ width: 1440, height: 750 });
+  const measured = useRef(false);
   const cameraRef = useRef(initialCamera);
   const [view, setView] = useState(viewRef.current);
   const [camera, setCamera] = useState(initialCamera);
@@ -92,7 +93,10 @@ export function useCamera(active: boolean) {
       if (!width || !height) return;
       viewRef.current = { width, height };
       setView(viewRef.current);
-      commit(cameraRef.current);
+      if (!measured.current) {
+        measured.current = true;
+        commit(openingCamera(viewRef.current));
+      } else commit(cameraRef.current);
     };
 
     measure();
@@ -248,8 +252,8 @@ export function useCamera(active: boolean) {
   return {
     surface, view, camera, dragging, blockClick, cameraRef,
     pointerDown, pointerMove, pointerEnd, keyboardPan, zoomBy, reveal, goTo, freeze,
-    reset: () => goTo(initialCamera),
-    overview: () => goTo(fitCamera(worldBounds, viewRef.current)),
+    reset: () => goTo(openingCamera(viewRef.current)),
+    overview: () => goTo(fitCamera(overviewBounds, viewRef.current)),
     visit: (rect: WorldRect) => goTo(fitCamera(rect, viewRef.current)),
     locate: (point: Point, duration = 280) => goTo({ ...cameraRef.current, ...point }, duration),
   };

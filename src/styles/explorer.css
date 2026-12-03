@@ -32,8 +32,8 @@
   isolation: isolate;
   background-color: var(--color-background);
   background-image: radial-gradient(ellipse at 34% 10%, rgb(255 255 249 / 55%), transparent 57%),
-    radial-gradient(ellipse at 90% 94%, rgb(137 117 83 / 9%), transparent 63%),
-    linear-gradient(rgb(242 239 231 / 79%), rgb(242 239 231 / 79%)), var(--texture-paper);
+    radial-gradient(ellipse at 90% 94%, rgb(137 117 83 / 2.5%), transparent 63%),
+    linear-gradient(rgb(242 239 231 / 89%), rgb(242 239 231 / 89%)), var(--texture-paper);
 }
 
 .archive-masthead {
@@ -328,7 +328,8 @@
 .archive-fragment .paper-face { padding: 8px 9px 6px; }
 .archive-fragment { pointer-events: none; }
 .archive-fragment figcaption { padding-block-start: 6px; font-size: 0.75rem; line-height: 1.3; }
-.spatial-canvas .archive-fragment { opacity: calc(0.12 + 0.88 * var(--archive-context)); }
+.spatial-canvas .archive-fragment { opacity: var(--archive-context); }
+.spatial-canvas .archive-fragment:is([data-overview], [data-related='true']) { opacity: 1; }
 .canvas-lab-title {
   position: absolute;
   margin: 0;
@@ -346,7 +347,7 @@
 .spatial-canvas [data-paper='draft'][data-related='true'] .paper-face { rotate: -1.6deg; }
 .spatial-canvas [data-paper='proof'] .exhibit-caption { transition: rotate 230ms var(--ease-standard); }
 .spatial-canvas .archive-fragment figcaption { position: relative; }
-.spatial-canvas .exhibit-caption small { opacity: var(--archive-context); }
+.spatial-canvas .exhibit-caption small { opacity: calc(.58 + .42 * var(--archive-context)); }
 .spatial-canvas .exhibit-number {
   scale: calc(1.45 - 0.45 * var(--archive-context));
   transform-origin: left center;
@@ -571,3 +572,52 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-paper='proof']:hover .exhibit-caption { rotate: -0.9deg; }
 }
+
+.canvas-world [data-variant='editorial'] .paper-face { padding: 9px; }
+.canvas-world [data-variant='editorial'] .exhibit-caption { padding-inline: 11px; padding-block: 8px 4px; }
+.canvas-world [data-variant='editorial'] .exhibit-caption strong { font-size: 1.25rem; }
+.canvas-world [data-variant='campaign'] .paper-face { padding: 5px; }
+.canvas-world [data-variant='campaign'] .exhibit-caption {
+  position: absolute;
+  inset: auto 13px 14px auto;
+  padding: 8px 12px;
+  background: var(--color-content-surface);
+  box-shadow: 1px 3px 7px #35312832;
+}
+.canvas-world [data-variant='campaign'] .exhibit-media img { object-position: center; }
+
+.exhibit-inset { display: none; }
+.canvas-world .exhibit-inset { display: block; overflow: clip; min-height: 0; }
+.canvas-world .exhibit-inset img { width: 100%; height: 100%; }
+.canvas-world [data-variant='character'] .paper-face {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 7px;
+}
+.canvas-world [data-variant='character'] .exhibit-media { height: 100%; }
+.canvas-world [data-variant='character'] .exhibit-inset img { object-fit: contain; }
+.canvas-world [data-variant='character'] .exhibit-caption { grid-column: 1 / -1; }
+.canvas-world [data-variant='film-strip'] .paper-face {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 5px;
+  --paper-fill: #2e3633;
+  padding: 7px;
+  color: #fbf8ee;
+}
+.canvas-world [data-variant='film-strip'] .exhibit-media { grid-row: span 2; height: 100%; }
+.canvas-world [data-variant='film-strip'] .exhibit-caption {
+  position: relative;
+  inset: auto;
+  grid-column: 1 / -1;
+  max-inline-size: none;
+  padding: 5px 4px 3px;
+  border-block-start: 1px solid #6c7771;
+}
+.canvas-world [data-variant='film-strip'] .exhibit-caption .paper-material { display: none; }
+.canvas-world [data-variant='film-strip'] .exhibit-number { color: #d4ded9; }
+.canvas-world [data-variant='film-strip'] .exhibit-inset img { object-fit: cover; }
+.canvas-world [data-variant='animation'] .paper-face { flex-direction: column; }
+.canvas-world [data-variant='animation'] .exhibit-media img { object-position: center 42%; }

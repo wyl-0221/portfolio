@@ -15,6 +15,8 @@ interface ProjectExhibit extends PaperItem {
   number: string;
   media?: readonly ProjectCover[];
   opening?: false;
+  insetMedia?: readonly ProjectCover[];
+  variant: 'editorial' | 'interface' | 'campaign' | 'character' | 'industrial' | 'film-strip' | 'animation';
 }
 
 interface ArchiveFragment extends PaperItem {
@@ -30,18 +32,18 @@ function image(src: string, alt: string): ProjectCover {
 }
 
 export const archiveEdition = { year: '2026', number: 'SDA–01' };
-export const initialFrame: WorldRect = { x: 42, y: 56, width: 1320, height: 730 };
-export const archiveHeadingRect: WorldRect = { x: 83, y: 105, width: 410, height: 186 };
+export const initialFrame: WorldRect = { x: 18, y: 35, width: 1544, height: 770 };
+export const archiveHeadingRect: WorldRect = { x: 68, y: 81, width: 390, height: 186 };
 const labAnchor: WorldRect = { x: 880, y: 1170, width: 227, height: 159 };
 
 export const exhibits: readonly ProjectExhibit[] = [
   {
     id: 'project-morphe', slug: 'morphe', number: '05', paper: 'print', angle: 0.65, depth: 2,
-    rect: { x: 512, y: 90, width: 688, height: 441 },
+    variant: 'editorial', rect: { x: 480, y: 81, width: 658, height: 406 },
   },
   {
     id: 'project-roam', slug: 'roam', number: '01', paper: 'proof', angle: -2.2, depth: 2,
-    rect: { x: 91, y: 332, width: 404, height: 322 },
+    variant: 'interface', rect: { x: 61, y: 291, width: 393, height: 335 },
     media: [
       image('roam/01-daily-plan.webp', 'ROAM 每日行程界面'),
       image('roam/02-route-edit.webp', 'ROAM 行程编辑界面与地图路线'),
@@ -50,40 +52,41 @@ export const exhibits: readonly ProjectExhibit[] = [
   },
   {
     id: 'project-maritime-silk-road', slug: 'maritime-silk-road', number: '03', paper: 'print', angle: -1.35, depth: 1,
-    rect: { x: 492, y: 805, width: 653, height: 341 },
+    variant: 'film-strip', rect: { x: 247, y: 856, width: 613, height: 304 },
   },
   {
     id: 'project-elevator-negotiation', slug: 'elevator-negotiation', number: '04', paper: 'scene', angle: 3.6, depth: 2,
-    rect: { x: 1168, y: 547, width: 297, height: 391 },
+    variant: 'film-strip', rect: { x: 1450, y: 584, width: 336, height: 284 },
     media: [image('elevator-negotiation/cover.webp', '电梯新闻游戏中的住宅楼与社区街景')],
   },
   {
     id: 'project-poppiq', slug: 'poppiq', number: '08', paper: 'print', angle: -1.6, depth: 2, opening: false,
-    rect: { x: 536, y: 541, width: 476, height: 249 },
+    variant: 'campaign', rect: { x: 818, y: 526, width: 458, height: 239 },
   },
   {
     id: 'project-lugou-bridge-lions', slug: 'lugou-bridge-lions', number: '07', paper: 'model-sheet', angle: 2.2, depth: 2, opening: false,
-    rect: { x: 1220, y: 157, width: 337, height: 278 },
+    variant: 'character', rect: { x: 1171, y: 168, width: 373, height: 306 },
+    insetMedia: [image('lugou-bridge-lions/merchandise-sheets.webp', '卢沟桥狮子 IP 文创应用设计展板')],
   },
   {
     id: 'project-tact-90', slug: 'tact-90', number: '02', paper: 'specimen', angle: -2.25, depth: 2, opening: false,
-    rect: { x: -397, y: 728, width: 424, height: 310 },
+    variant: 'industrial', rect: { x: 445, y: 540, width: 341, height: 240 },
   },
   {
     id: 'project-the-last-amusement-park', slug: 'the-last-amusement-park', number: '06', paper: 'print', angle: 1.4, depth: 1, opening: false,
-    rect: { x: 80, y: 1165, width: 486, height: 237 },
+    variant: 'animation', rect: { x: 963, y: 883, width: 466, height: 239 },
   },
 ];
 
 export const fragments: readonly ArchiveFragment[] = [
   {
     id: 'poppiq-peach-kv', projectId: 'poppiq', label: 'POPPIQ · 蜜桃款 KV', paper: 'study', angle: 4, depth: 3,
-    rect: { x: 1024, y: 565, width: 120, height: 176 },
+    rect: { x: 1280, y: 558, width: 130, height: 190 },
     media: [image('poppiq/peach-kv.webp', 'POPPIQ 蜜桃款宣传海报')],
   },
   {
     id: 'grip-study', projectId: 'tact-90', source: '作品集 · 第 32 页', label: '握持研究草图', paper: 'vellum', angle: -6, depth: 3,
-    rect: { x: -117, y: 908, width: 151, height: 153 },
+    rect: { x: 614, y: 697, width: 147, height: 135 },
     media: [image('tact-90/grip-study.webp', '手指按压并握持 TACT-90 外壳的概念草图')],
   },
   {
@@ -93,17 +96,17 @@ export const fragments: readonly ArchiveFragment[] = [
   },
   {
     id: 'tact-90-exploded-view', projectId: 'tact-90', source: '作品集 · 第 36 页', label: 'TACT-90 · 结构分解', paper: 'detail', angle: 2.45,
-    rect: { x: -565, y: 788, width: 155, height: 254 },
+    rect: { x: 335, y: 653, width: 111, height: 199 },
     media: [image('tact-90/exploded-view.webp', 'TACT-90 外壳、电子部件与底盖的分解渲染')],
   },
   {
     id: 'roam-wireframe', projectId: 'roam', source: 'ROAM · 原始界面导出', label: 'ROAM · 低保真原型', paper: 'draft', angle: 5.5,
-    rect: { x: -141, y: 438, width: 250, height: 250 },
+    rect: { x: -146, y: 438, width: 194, height: 208 },
     media: [image('roam/wireframe.webp', 'ROAM 的灰阶网页线框与布局')],
   },
   {
     id: 'maritime-interface-strip', projectId: 'maritime-silk-road', source: '在线演示 · 实站截图', label: '海丝 · 网站界面分镜', paper: 'strip', angle: 1.7,
-    rect: { x: 50, y: 733, width: 384, height: 133 },
+    rect: { x: 14, y: 846, width: 229, height: 103 },
     media: [
       image('maritime-silk-road/live-routes.webp', '海丝网站的航线总览'),
       image('maritime-silk-road/live-italy.webp', '海丝网站的国家图鉴'),
@@ -112,27 +115,27 @@ export const fragments: readonly ArchiveFragment[] = [
   },
   {
     id: 'resident-sunglasses', projectId: 'elevator-negotiation', label: '电梯游戏 · 墨镜居民', paper: 'cutout', angle: 7, depth: 4,
-    rect: { x: 1285, y: 448, width: 79, height: 122 },
+    rect: { x: 1517, y: 481, width: 71, height: 114 },
     media: [image('elevator-negotiation/resident-sunglasses.webp', '戴墨镜、抱着玩偶的电梯游戏居民角色')],
   },
   {
     id: 'resident-sunflower', projectId: 'elevator-negotiation', label: '电梯游戏 · 向日葵居民', paper: 'cutout', angle: -7, depth: 3,
-    rect: { x: 1380, y: 469, width: 79, height: 108 },
+    rect: { x: 1698, y: 494, width: 78, height: 98 },
     media: [image('elevator-negotiation/resident-sunflower.webp', '手拿向日葵的电梯游戏居民角色')],
   },
   {
     id: 'resident-book', projectId: 'elevator-negotiation', label: '电梯游戏 · 红册居民', paper: 'cutout', angle: 8, depth: 3,
-    rect: { x: 1438, y: 844, width: 89, height: 147 },
+    rect: { x: 1802, y: 743, width: 80, height: 132 },
     media: [image('elevator-negotiation/resident-book.webp', '抱着红色册子的电梯游戏居民角色')],
   },
   {
     id: 'tact-user-note', projectId: 'tact-90', source: '作品集 · 第 32 页', label: 'TACT-90 · 握持细节', paper: 'draft', angle: -6, depth: 2,
-    rect: { x: -469, y: 1060, width: 136, height: 117 },
+    rect: { x: 463, y: 793, width: 117, height: 101 },
     media: [image('tact-90/hand-grip-detail.webp', '手握 TACT-90 设备的局部手绘')],
   },
   {
     id: 'tact-user-story', projectId: 'tact-90', source: '作品集 · 第 32 页', label: 'TACT-90 · 使用情境手绘', paper: 'model-sheet', angle: -1.4, depth: 3,
-    rect: { x: -307, y: 1075, width: 302, height: 102 },
+    rect: { x: 542, y: 817, width: 292, height: 95 },
     media: [
       image('tact-90/use-at-desk.webp', '用户坐在桌前的使用情境'),
       image('tact-90/use-follow-up.webp', '从后方观察坐姿与设备摆放的草图'),
@@ -141,34 +144,34 @@ export const fragments: readonly ArchiveFragment[] = [
   },
   {
     id: 'cat-expressions', projectId: 'the-last-amusement-park', crossReference: true, label: '橘猫 · 表情设定', paper: 'model-sheet', angle: 4, depth: 2,
-    rect: { x: 363, y: 247, width: 125, height: 78 },
+    rect: { x: 882, y: 856, width: 99, height: 76 },
     media: [image('the-last-amusement-park/cat-expressions.webp', '《最后的游乐园》橘猫的表情和头部设定细节')],
   },
   {
     id: 'cat-turnaround', projectId: 'the-last-amusement-park', source: '原画设定集 · 第 14 页', label: '《最后的游乐园》· 橘猫设定', paper: 'model-sheet', angle: -3.4, depth: 1,
-    rect: { x: 574, y: 1166, width: 289, height: 194 },
+    rect: { x: 1470, y: 1140, width: 259, height: 181 },
     media: [image('the-last-amusement-park/cat-turnaround.webp', '橘猫的正面、侧面、背面与表情设定页')],
   },
   {
     id: 'animation-hand-drawn-drafts', projectId: 'the-last-amusement-park', source: '原画设定集 · 第 17 页', label: '《最后的游乐园》· 手绘草稿', paper: 'model-sheet', angle: -2,
-    rect: { x: 111, y: 1421, width: 356, height: 255 },
+    rect: { x: 926, y: 1165, width: 341, height: 237 },
     media: [image('the-last-amusement-park/hand-drawn-drafts.webp', '游乐园短片的街巷、礼堂与楼梯等场景手绘线稿')],
   },
   {
     id: 'animation-architecture-draft', projectId: 'the-last-amusement-park', label: '《最后的游乐园》· 建筑线稿', paper: 'draft', angle: 4.7,
-    rect: { x: 494, y: 1405, width: 247, height: 166 },
+    rect: { x: 1281, y: 1276, width: 216, height: 157 },
     media: [image('the-last-amusement-park/architecture-linework.webp', '动画设定集里的街道透视与建筑立面线稿')],
   },
   {
     id: 'roam-web-map', projectId: 'roam', source: 'ROAM · 原始界面导出',
     label: 'ROAM · Web 路线规划', paper: 'model-sheet', angle: -3,
-    rect: { x: -307, y: 274, width: 294, height: 208 },
+    rect: { x: 53, y: 656, width: 235, height: 151 },
     media: [image('roam/web-map.webp', 'ROAM 网页端地图、地点和行程面板')],
   },
   {
     id: 'elevator-gameplay', projectId: 'elevator-negotiation', source: '在线演示 · 实站截图',
     label: '电梯游戏 · 居民协商', paper: 'strip', angle: -3,
-    rect: { x: 1177, y: 976, width: 385, height: 138 },
+    rect: { x: 1477, y: 913, width: 351, height: 126 },
     media: [
       image('elevator-negotiation/residents-screen.webp', '电梯游戏的六层居民楼和走访界面'),
       image('elevator-negotiation/live-resident.webp', '电梯游戏中的居民档案和对话入口'),
@@ -182,12 +185,12 @@ export const fragments: readonly ArchiveFragment[] = [
   },
   {
     id: 'morphe-campaign-visuals', projectId: 'morphe', label: 'MORPHÉ · 品牌主视觉', paper: 'strip', angle: -2.6,
-    rect: { x: 564, y: -105, width: 278, height: 172 },
+    rect: { x: 516, y: -112, width: 268, height: 170 },
     media: [image('morphe/campaign-visuals.webp', 'MORPHÉ 官网展示的 Fold 与 Flux 品牌视觉海报')],
   },
   {
     id: 'morphe-editorial', projectId: 'morphe', label: 'MORPHÉ · 编辑出版物', paper: 'study', angle: 1.5,
-    rect: { x: 873, y: -96, width: 278, height: 164 },
+    rect: { x: 842, y: -116, width: 276, height: 174 },
     media: [image('morphe/editorial-spread.webp', 'MORPHÉ 官网展示的 States of Matter 书册跨页')],
   },
   {
@@ -200,18 +203,24 @@ export const fragments: readonly ArchiveFragment[] = [
     ],
   },
   {
-    id: 'lugou-lion-merchandise', projectId: 'lugou-bridge-lions', source: '卢沟桥狮子 IP · 原始展板',
-    label: '卢沟桥狮子 IP · 周边设计', paper: 'model-sheet', angle: -2.1,
-    rect: { x: 1260, y: -68, width: 249, height: 188 },
-    media: [image('lugou-bridge-lions/merchandise-sheets.webp', '卢沟桥狮子 IP 文创产品的设计展板与应用样张')],
-  },
-  {
     id: 'lugou-lion-merchandise-photo', projectId: 'lugou-bridge-lions', source: '卢沟桥狮子 IP · 原始照片',
     label: '卢沟桥狮子 IP · 周边实拍', paper: 'study', angle: 4,
-    rect: { x: 1580, y: 187, width: 172, height: 224 },
+    rect: { x: 1557, y: 203, width: 174, height: 211 },
     media: [image('lugou-bridge-lions/merchandise-photo.webp', '两款狮子手提袋与配套卡片、包装的实拍')],
   },
 ];
+
+export const overviewFragments = new Set(['poppiq-peach-kv', 'grip-study', 'roam-web-map']);
+export const dossierDetails: Partial<Record<string, { name?: string; format: string; ratio: number; additional?: readonly string[] }>> = {
+  morphe: { name: '动态品牌视觉网站', format: '交互网站、品牌识别与传播图版', ratio: 1800 / 925, additional: ['morphe/the-mark.webp', 'morphe/fold-field-study.webp'] },
+  roam: { name: '多人旅行协作平台', format: 'App 与 Web 界面样张', ratio: 1.12 },
+  'tact-90': { name: '急性应激复位终端', format: '硬件产品渲染、结构图与研究草图', ratio: 586 / 382, additional: ['tact-90/app-overview.webp'] },
+  'maritime-silk-road': { name: '海上丝绸之路 · 地中海篇', format: '交互网页与叙事图鉴', ratio: 1800 / 925 },
+  'elevator-negotiation': { format: '网页新闻游戏与角色场景', ratio: 1.25 },
+  poppiq: { name: 'POPPIQ 商业视觉', format: '广告主视觉、单品海报与系列样张', ratio: 1.89, additional: ['poppiq/lime-kv.webp', 'poppiq/grape-kv.webp', 'poppiq/shopping-street-led.webp'] },
+  'lugou-bridge-lions': { format: '角色设定、文创展板与产品实拍', ratio: 2236 / 1570, additional: ['lugou-bridge-lions/merchandise-sheets.webp'] },
+  'the-last-amusement-park': { format: '动画短片与角色场景设定', ratio: 1280 / 524 },
+};
 
 export const paperItems = [...exhibits, ...fragments];
 
@@ -222,14 +231,16 @@ const readingFragments: Partial<Record<string, readonly string[]>> = {
   'maritime-silk-road': ['maritime-interface-strip'],
   'elevator-negotiation': ['elevator-gameplay'],
   morphe: ['morphe-campaign-visuals', 'morphe-editorial'],
-  'lugou-bridge-lions': ['lugou-lion-design', 'lugou-lion-merchandise', 'lugou-lion-merchandise-photo'],
+  'lugou-bridge-lions': ['lugou-lion-design', 'lugou-lion-merchandise-photo'],
   'the-last-amusement-park': ['cat-turnaround', 'animation-hand-drawn-drafts'],
 };
 
 export function archiveSamples(exhibit: ProjectExhibit, project: Project) {
   const opening = exhibit.media ?? [project.cover];
   const used = new Set(opening.map(({ src }) => src));
-  const samples = [{ id: exhibit.id, label: '项目封面', media: opening }];
+  const first = opening[0];
+  const label = opening.length > 1 ? 'ROAM · 每日行程、路线编辑与地点收藏' : first.status === 'ready' ? first.alt : '项目封面';
+  const samples = [{ id: exhibit.id, label, media: opening }];
   function add(id: string, label: string, cover: ProjectCover) {
     if (cover.status !== 'ready' || used.has(cover.src)) return;
     used.add(cover.src);
@@ -247,6 +258,12 @@ export function archiveSamples(exhibit: ProjectExhibit, project: Project) {
   }
   const process = project.caseStudy?.processVisual;
   if (process) add(process.cover.src, process.caption, process.cover);
+  const additional = dossierDetails[project.slug]?.additional ?? [];
+  const visuals = [...(project.caseStudy?.gallery ?? []), ...(project.caseStudy?.galleryGroups?.flatMap(({ visuals }) => visuals) ?? [])];
+  for (const path of additional) {
+    const visual = visuals.find(({ cover }) => cover.src === '/projects/' + path);
+    if (visual) add(visual.cover.src, visual.caption, visual.cover);
+  }
   return samples;
 }
 
@@ -265,13 +282,16 @@ export const previewMedia: Partial<Record<string, readonly ProjectCover[]>> = {
   ],
 };
 
-const layout = [initialFrame, archiveHeadingRect, ...paperItems.map(({ rect }) => rect)];
-const left = Math.min(...layout.map(({ x }) => x)) - 100;
-const top = Math.min(...layout.map(({ y }) => y)) - 100;
-const right = Math.max(...layout.map(({ x, width }) => x + width)) + 100;
-const bottom = Math.max(...layout.map(({ y, height }) => y + height)) + 100;
+function boundsFor(items: readonly WorldRect[], margin: number): WorldRect {
+  const x = Math.min(...items.map((item) => item.x)) - margin;
+  const y = Math.min(...items.map((item) => item.y)) - margin;
+  const right = Math.max(...items.map((item) => item.x + item.width)) + margin;
+  const bottom = Math.max(...items.map((item) => item.y + item.height)) + margin;
+  return { x, y, width: right - x, height: bottom - y };
+}
 
-export const worldBounds: WorldRect = { x: left, y: top, width: right - left, height: bottom - top };
+export const worldBounds = boundsFor([initialFrame, archiveHeadingRect, ...paperItems.map(({ rect }) => rect)], 100);
+export const overviewBounds = boundsFor([archiveHeadingRect, ...exhibits.map(({ rect }) => rect)], 42);
 
 export const labRegion = { id: 'lab', number: '', anchor: labAnchor, title: 'AI 图像实验' };
 export const archiveRegions = [
@@ -281,11 +301,5 @@ export const archiveRegions = [
 
 export function archiveRegion(region: (typeof archiveRegions)[number]): WorldRect {
   const items = [region.anchor, ...fragments.filter((item) => item.projectId === region.id && !item.crossReference).map((item) => item.rect)];
-  const x = Math.min(...items.map((item) => item.x)) - 32;
-  const y = Math.min(...items.map((item) => item.y)) - 32;
-  return {
-    x, y,
-    width: Math.max(...items.map((item) => item.x + item.width)) + 32 - x,
-    height: Math.max(...items.map((item) => item.y + item.height)) + 32 - y,
-  };
+  return boundsFor(items, 32);
 }

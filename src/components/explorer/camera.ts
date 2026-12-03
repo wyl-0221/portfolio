@@ -58,8 +58,15 @@ export function fitCamera(rect: WorldRect, view: Viewport): Camera {
   return constrain({ x: rect.x + rect.width / 2, y: rect.y + rect.height / 2, zoom }, view);
 }
 
+export function openingCamera(view: Viewport) {
+  const width = initialFrame.width + (view.width / view.height > 1.55 ? 64 : 16);
+  const height = initialFrame.height + 52;
+  const scale = Math.min(view.width / width, view.height / height);
+  return constrain({ x: initialCamera.x, y: initialCamera.y, zoom: scale / baseScale(view) }, view);
+}
+
 export function zoomBand(zoom: number) {
-  return zoom < 0.75 ? 'overview' : zoom < 1.4 ? 'explore' : 'detail';
+  return zoom < 0.82 ? 'overview' : zoom < 1.4 ? 'explore' : 'detail';
 }
 
 export function zoomAround(camera: Camera, view: Viewport, zoom: number, from: Point, to = from): Camera {
