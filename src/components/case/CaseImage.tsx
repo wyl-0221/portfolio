@@ -31,7 +31,7 @@ export function ImageDialog({ visual, onClose }: { visual: CaseVisual; onClose: 
     };
   }, []);
   return (
-    <dialog className="case-image-dialog" ref={dialog} data-detail={visual.detail} aria-labelledby="enlarged-title"
+    <dialog className="case-image-dialog" ref={dialog} data-detail={visual.detail} data-format={visual.size && visual.size[0] > visual.size[1] ? 'horizontal' : undefined} aria-labelledby="enlarged-title"
       onCancel={(event) => { event.preventDefault(); onClose(); }}>
       <header><p id="enlarged-title">{visual.caption}</p><button className="ui-button" type="button" autoFocus onClick={onClose}><LineIcon name="close" /> 关闭</button></header>
       <ProjectMedia cover={visual.cover} size={visual.size} eager />

@@ -14,28 +14,30 @@ export function ProjectMeta({ fields }: { fields: readonly { label: string; valu
   ))}</dl>;
 }
 
-export function CaseHero({ project, chapter, headline, subtitle, goal, visual, search, onExpand, children }: {
-  project: Project; chapter: EditorialChapter; headline: readonly [string, string]; subtitle: string;
-  goal: string; visual?: CaseVisual; search: string; onExpand: ExpandPlate; children?: ReactNode;
+export function CaseHero({ project, chapter, archive, headline, subtitle, goal, visual, insert, search, onExpand, children }: {
+  project: Project; chapter: EditorialChapter; archive: string; headline: readonly [string, string]; subtitle: string;
+  goal: string; visual?: CaseVisual; insert?: CaseVisual; search: string; onExpand: ExpandPlate; children?: ReactNode;
 }) {
   return (
     <header className="editorial-case-hero" id={chapter.id} tabIndex={-1}>
       <div className="editorial-case-folio">
-        <span className="editorial-kicker" lang="en">{chapter.number} / {chapter.english}</span>
+        <span className="editorial-kicker">{archive} / 设计手记</span>
         <Link className="ui-link" to={{ pathname: '/index', search }}><LineIcon name="previous" /> 返回作品档案</Link>
       </div>
       <div className="editorial-hero-spread" data-has-visual={Boolean(visual)}>
         <div className="editorial-hero-copy">
-          <h1><span className="editorial-project-name">{project.title} <small>{subtitle}</small></span>
-            <span className="editorial-hero-display" lang="en">{headline[0]} <i>{headline[1]}</i></span>
-          </h1>
+          <h1 className="editorial-project-name">{project.title} <small>{subtitle}</small></h1>
+          <p className="editorial-hero-line" lang="en">{headline.join(" ")}</p>
           <p className="editorial-project-summary">{project.summary}</p>
           <p>{goal}</p>
+          {children}
           <a className="ui-link editorial-hero-jump" href="#interaction">跳至核心交互 <LineIcon name="next" /></a>
         </div>
-        {visual && <div className="editorial-hero-plate"><CaseImage visual={visual} onExpand={onExpand} eager /></div>}
+        {visual && <div className="editorial-hero-plates" data-has-insert={!!insert}>
+          <div className="editorial-hero-plate"><CaseImage visual={visual} onExpand={onExpand} eager /></div>
+          {insert && <div className="editorial-hero-insert"><CaseImage visual={insert} onExpand={onExpand} eager /></div>}
+        </div>}
       </div>
-      {children}
     </header>
   );
 }
@@ -46,8 +48,7 @@ export function EditorialSection({ chapter, title, lead, children }: {
   return (
     <section className="editorial-case-section" id={chapter.id} tabIndex={-1} aria-labelledby={chapter.id + '-heading'}>
       <header>
-        <p className="editorial-kicker" lang="en"><span>{chapter.number}</span> {chapter.english}</p>
-        <h2 id={chapter.id + '-heading'}>{title}</h2>
+        <h2 id={chapter.id + '-heading'}><span className="editorial-section-index">{chapter.number}</span>{title}</h2>
         {lead && <p className="editorial-section-lead">{lead}</p>}
       </header>
       {children}
@@ -98,6 +99,8 @@ export function DesignSystemGallery({ spec, gallery, onExpand }: {
   spec: NonNullable<CaseStudy['designSpec']>; gallery?: CaseGallery; onExpand: ExpandPlate;
 }) {
   return <>
+    <div className="editorial-spec-spread">
+    <CaseImage visual={spec.source} onExpand={onExpand} />
     <div className="editorial-spec">
       <div>
         <h3>色彩规范</h3>
@@ -116,8 +119,8 @@ export function DesignSystemGallery({ spec, gallery, onExpand }: {
         </table>
       </div>
     </div>
+    </div>
     <EditorialGallery gallery={gallery} onExpand={onExpand} layout="component" />
-    <CaseImage visual={spec.source} onExpand={onExpand} />
   </>;
 }
 

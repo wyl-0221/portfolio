@@ -31,12 +31,12 @@ export function InteractionWalkthrough({ steps, onExpand }: {
       <div className="editorial-step-list" ref={rail} role="group" aria-label="选择任务步骤">
         {steps.map(({ title }, index) => <button type="button" key={title} className="ui-button editorial-step"
           aria-pressed={index === active} aria-controls={panelId} onClick={() => change(index)}>
-          <span>{String(index + 1).padStart(2, '0')}</span>{title}<LineIcon name="next" />
+          <span>{String(index + 1).padStart(2, '0')}</span>{title}
         </button>)}
       </div>
       <div className="editorial-step-panel" id={panelId}>
         <div className="editorial-step-description" key={active}>
-          <p className="editorial-kicker" lang="en">Task {String(active + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}</p>
+          <p className="editorial-kicker">图版批注</p>
           <h3>{step.title}</h3>
           <p>{step.task}</p>
           <p className="editorial-step-decision">{step.decision}</p>

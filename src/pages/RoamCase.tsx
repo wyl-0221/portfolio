@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
 import { useLocation } from 'react-router';
+import { archiveEdition, exhibits } from '../../data/explorer';
 import {
   competitiveNotes, evolutions, iterationPair, journey, limitations, opportunityMap, personas,
-  platformRoles, priorities, roamChapters, roamOpening, roamTheme, sharedProjectObjects, walkthrough,
+  platformRoles, priorities, researchPlates, roamChapters, roamOpening, sharedProjectObjects, walkthrough,
 } from '../../data/roam-editorial';
 import { roamGalleries, roamScreen } from '../../data/roam-ui';
 import type { CaseVisual, Project } from '../../data/types';
@@ -19,10 +19,7 @@ import '../styles/editorial-case.css';
 
 const [opening, challenge, research, strategy, interaction, crossPlatform, evolution, system, outcome] = roamChapters;
 const [appGallery, webGallery, lowGallery, components] = roamGalleries;
-const theme = {
-  '--case-brand': roamTheme.brand, '--case-accent-ink': roamTheme.accentInk,
-  '--case-wash': roamTheme.wash, '--case-muted': roamTheme.muted,
-} as CSSProperties;
+const archive = archiveEdition.number + ' / ' + (exhibits.find(({ slug }) => slug === 'roam')?.number ?? '');
 
 export function RoamCase({ project, previous, next }: { project: Project; previous?: Project; next?: Project }) {
   const { search, hash } = useLocation();
@@ -30,7 +27,7 @@ export function RoamCase({ project, previous, next }: { project: Project; previo
   const article = useRef<HTMLElement>(null);
   const study = project.caseStudy;
   const cover = project.cover.status === 'ready'
-    ? { ...roamScreen('cover', 'ROAM 跨端主视觉 · 网页工作台与手机界面'), cover: project.cover }
+    ? { ...roamScreen('cover', '图 01a · 跨端主视觉，网页工作台与手机界面'), cover: project.cover }
     : undefined;
 
   useLayoutEffect(() => {
@@ -41,10 +38,10 @@ export function RoamCase({ project, previous, next }: { project: Project; previo
   }, [hash]);
 
   return (
-    <article className="editorial-case roam-case" ref={article} style={theme}>
+    <article className="editorial-case roam-case" ref={article}>
       <PageMetadata title="ROAM · 一起漫游" description={project.summary} />
-      <CaseHero chapter={opening} project={project} headline={roamOpening.headline}
-        subtitle={roamOpening.name} goal={roamOpening.goal} search={search} visual={cover} onExpand={setExpanded}>
+      <CaseHero chapter={opening} project={project} archive={archive} headline={roamOpening.headline}
+        subtitle={roamOpening.name} goal={roamOpening.goal} search={search} visual={cover} insert={roamScreen('app-saved-places', '图 01b · 共享收藏', 'scroll')} onExpand={setExpanded}>
         <div id="role">
           <ProjectMeta fields={[
             { label: '个人职责', value: study?.role },
@@ -58,35 +55,42 @@ export function RoamCase({ project, previous, next }: { project: Project; previo
       <div className="editorial-case-layout">
         <CaseContents chapters={roamChapters} documentRef={article} />
         <div className="editorial-story">
-          <EditorialSection chapter={challenge} title="从群聊里的链接，到一份共同的行程" lead={study?.background}>
+          <EditorialSection chapter={challenge} title="场景与设计目标" lead={study?.background}>
             <div className="editorial-brief" id="background">
               <p className="editorial-brief-label">设计目标</p>
               <p id="requirements">{study?.requirements}</p>
             </div>
           </EditorialSection>
 
-          <EditorialSection chapter={research} title="同一趟旅行里的两种处境" lead={study?.research}>
-            <div className="editorial-personas" aria-label="两类假设角色">
-              {personas.map(({ role, task, friction }) => <div key={role}>
-                <p className="editorial-kicker">假设角色</p>
-                <h3>{role}</h3><p>{task}</p><p className="editorial-persona-friction">{friction}</p>
-              </div>)}
+          <EditorialSection chapter={research} title="角色与旅程" lead={study?.research}>
+            <div className="editorial-research-spread">
+              <div className="editorial-research-main">
+                <CaseImage visual={researchPlates.personas} onExpand={setExpanded} />
+                <CaseImage visual={researchPlates.journey} onExpand={setExpanded} />
+              </div>
+              <aside className="editorial-research-margin" aria-label="角色原稿批注">
+                <p className="editorial-kicker">设计推演</p>
+                {personas.map(({ role, task, friction }) => <div key={role}>
+                  <h3>{role}</h3><p>{task}</p><p>{friction}</p>
+                </div>)}
+              </aside>
             </div>
-            <div className="editorial-journey">
-              <header><h3>从出发前到旅途中</h3><p>五阶段旅程推演，摘编自原项目旅程地图。</p></header>
-              <ol>{journey.map(({ phase, issue, response }) => <li key={phase}>
-                <h4>{phase}</h4><p>{issue}</p><p>{response}</p>
-              </li>)}</ol>
+            <div className="editorial-research-references">
+              <details className="editorial-research-notes">
+                <summary>五阶段旅程的文字索引</summary>
+                <ol className="editorial-journey">{journey.map(({ phase, issue, response }) => <li key={phase}>
+                  <h4>{phase}</h4><span>{issue}</span><span>{response}</span>
+                </li>)}</ol>
+              </details>
+              <details className="editorial-research-notes">
+                <summary>桌面竞品对照</summary>
+                <dl>{competitiveNotes.map(({ lens, examples, implication }) => <div key={lens}>
+                  <dt>{lens}<small lang="en">{examples}</small></dt><dd>{implication}</dd>
+                </div>)}</dl>
+              </details>
             </div>
-            <details className="editorial-research-notes">
-              <summary>查看桌面竞品对照</summary>
-              <dl>{competitiveNotes.map(({ lens, examples, implication }) => <div key={lens}>
-                <dt>{lens}<small lang="en">{examples}</small></dt><dd>{implication}</dd>
-              </div>)}</dl>
-            </details>
           </EditorialSection>
-
-          <EditorialSection chapter={strategy} title="以一个旅行空间串起多人决策" lead={study?.decisions}>
+          <EditorialSection chapter={strategy} title="多人协作的产品结构" lead={study?.decisions}>
             <div className="editorial-shared-project" id="decisions">
               <h3>同一个旅行项目</h3>
               <p>App 与 Web 共用这些信息，参与者和组织者从各自的任务入口访问。</p>
@@ -101,12 +105,12 @@ export function RoamCase({ project, previous, next }: { project: Project; previo
             </div>
           </EditorialSection>
 
-          <EditorialSection chapter={interaction} title="一段从邀请到同步的协作任务"
-            lead="按步骤阅读设计中的任务和决策。下列为真实高保真界面图版，可切换和放大查看。">
+          <EditorialSection chapter={interaction} title="从邀请到行程同步"
+            lead="沿六个步骤浏览高保真图版与设计批注。">
             <InteractionWalkthrough steps={walkthrough} onExpand={setExpanded} />
           </EditorialSection>
 
-          <EditorialSection chapter={crossPlatform} title="手机参与协作，Web 编排路线" lead={study?.finalDesign}>
+          <EditorialSection chapter={crossPlatform} title="App 与 Web 的分工" lead={study?.finalDesign}>
             <div className="editorial-platforms" id="finalDesign">
               {platformRoles.map(({ name, title, work, visuals }) => <div key={name} data-platform={name}>
                 <p className="editorial-kicker" lang="en">{name}</p><h3>{title}</h3><p>{work}</p>
@@ -117,17 +121,17 @@ export function RoamCase({ project, previous, next }: { project: Project; previo
             <EditorialGallery gallery={webGallery} onExpand={setExpanded} />
           </EditorialSection>
 
-          <EditorialSection chapter={evolution} title="先理顺操作，再完成视觉"
-            lead="原作品集记录了灰盒阶段的三处调整。下方对照展示同一 Web 工作台的低保真结构与高保真设计。">
+          <EditorialSection chapter={evolution} title="从灰盒到高保真"
+            lead="对照同一 Web 工作台的两个阶段，并回看灰盒阶段记录的三处调整。">
+            <BeforeAfterCompare images={iterationPair} labels={['低保真 · Web 工作台', '高保真 · Web 工作台']} onExpand={setExpanded} />
             <dl className="editorial-evolutions" id="iterations">{evolutions.map(({ problem, prior, change }) => <div key={problem}>
               <dt>{problem}</dt><dd><span>原方案</span>{prior}</dd><dd><span>修改决策</span>{change}</dd>
             </div>)}</dl>
-            <BeforeAfterCompare images={iterationPair} labels={['低保真 · Web 工作台', '高保真 · Web 工作台']} onExpand={setExpanded} />
             <EditorialGallery gallery={lowGallery} onExpand={setExpanded} />
           </EditorialSection>
 
-          {study?.designSpec && <EditorialSection chapter={system} title="颜色、字号与真实组件"
-            lead="色板和字号取自原项目设计规范。下方收录按钮、搜索、地点信息、地点卡片与导航五组原始图版。">
+          {study?.designSpec && <EditorialSection chapter={system} title="设计规范与组件样本"
+            lead="原设计规范、色板、字号层级与五组组件源稿。">
             <DesignSystemGallery spec={study.designSpec} gallery={components} onExpand={setExpanded} />
           </EditorialSection>}
 

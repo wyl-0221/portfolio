@@ -1,5 +1,5 @@
 import { roamGalleries } from './roam-ui';
-import type { EditorialChapter, WalkthroughStep } from './types';
+import type { CaseVisual, EditorialChapter, WalkthroughStep } from './types';
 
 export const roamChapters = [
   { id: 'opening', number: '01', title: '项目概述', english: 'Project Opening' },
@@ -13,7 +13,6 @@ export const roamChapters = [
   { id: 'outcome', number: '09', title: '成果与反思', english: 'Outcome & Reflection' },
 ] as const satisfies readonly EditorialChapter[];
 
-export const roamTheme = { brand: '#39CD29', accentInk: '#275830', wash: '#EAF1E3', muted: '#D6E5D1' };
 export const roamOpening = {
   headline: ['Travel', 'Together.'] as const,
   name: '一起漫游',
@@ -35,6 +34,17 @@ export const journey = [
   { phase: '制订行程', issue: '时间表难以看出地理关系', response: '地图和时间轴联动' },
   { phase: '旅行执行', issue: '改动容易被新消息覆盖', response: '同步计划与变更提醒' },
 ];
+
+export const researchPlates: Record<'personas' | 'journey', CaseVisual> = {
+  personas: {
+    cover: { status: 'ready', src: '/projects/roam/research-personas.png', alt: '原稿中的两类假设角色，旅行组织者与普通参与者' },
+    caption: '图 03a · 假设角色原稿节选，作品集第 8 页', size: [1722, 459], detail: 'scroll',
+  },
+  journey: {
+    cover: { status: 'ready', src: '/projects/roam/research-journey.png', alt: '原项目旅程图，从旅行发起、信息收集、意见协调到行程制定与旅行执行' },
+    caption: '图 03b · 五阶段旅程推演节选，作品集第 11 页', size: [1756, 562], detail: 'scroll',
+  },
+};
 
 export const competitiveNotes = [
   { lens: '旅行规划', examples: 'Wanderlog / TripIt', implication: '借鉴旅行项目集中管理和时间层级，把地点协商纳入行程确定前。' },

@@ -59,7 +59,7 @@ export function CaseContents({ chapters, documentRef }: {
   return (
     <nav className="editorial-contents" aria-label="案例章节">
       <div className="editorial-progress">
-        <span lang="en">Contents</span><span>{reading.percent}%</span>
+        <span>档案目录</span><span>{reading.percent}%</span>
         <progress value={reading.percent} max={100} aria-label="案例阅读进度" />
       </div>
       <div className="editorial-content-desktop">{links()}</div>
