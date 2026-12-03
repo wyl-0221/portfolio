@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import type { CaseGallery, CaseStudy, CaseVisual, Project } from '../../data/types';
 import { projects } from '../../data/projects';
@@ -6,7 +6,8 @@ import { ProjectMedia } from '../components/ProjectMedia';
 import { ProjectDemoLink } from '../components/ProjectDemoLink';
 import { PageMetadata } from '../components/PageMetadata';
 import { publicAsset } from '../publicAsset';
-import { LineIcon } from '../components/LineIcon';
+import { CaseImage, ImageDialog } from '../components/case/CaseImage';
+import { RoamCase } from './RoamCase';
 
 const chapterLabels = {
   role: '个人职责',
@@ -20,42 +21,6 @@ const chapterLabels = {
   finalDesign: '最终设计',
   outcome: '项目成果',
 } satisfies Partial<Record<keyof CaseStudy, string>>;
-
-function CaseImage({ visual, onExpand, eager = false }: {
-  visual: CaseVisual; onExpand: (visual: CaseVisual) => void; eager?: boolean;
-}) {
-  if (visual.cover.status !== 'ready') return null;
-  return (
-    <figure className="case-image">
-      <button type="button" onClick={() => onExpand(visual)} aria-label={`放大查看：${visual.caption}`}>
-        <ProjectMedia cover={visual.cover} eager={eager} />
-        <span aria-hidden="true"><LineIcon name="expand" /> 放大</span>
-      </button>
-      <figcaption>{visual.caption}</figcaption>
-    </figure>
-  );
-}
-
-function ImageDialog({ visual, onClose }: { visual: CaseVisual; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useLayoutEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    const trigger = document.activeElement as HTMLElement | null;
-    element.showModal();
-    return () => {
-      element.close();
-      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
-    };
-  }, []);
-  return (
-    <dialog className="case-image-dialog" ref={dialog} data-detail={visual.detail} aria-labelledby="enlarged-title"
-      onCancel={(event) => { event.preventDefault(); onClose(); }}>
-      <header><p id="enlarged-title">{visual.caption}</p><button className="ui-button" type="button" autoFocus onClick={onClose}><LineIcon name="close" /> 关闭</button></header>
-      <ProjectMedia cover={visual.cover} eager />
-    </dialog>
-  );
-}
 
 function DesignSpec({ spec, onExpand }: {
   spec: NonNullable<CaseStudy['designSpec']>;
@@ -161,7 +126,10 @@ export function CaseStudyPage() {
   const { slug } = useParams();
   const index = projects.findIndex((project) => project.slug === slug);
   const project = projects[index];
-  return project ? <CaseDocument key={project.slug} project={project} previous={projects[index - 1]} next={projects[index + 1]} /> : <NotFoundPage />;
+  if (!project) return <NotFoundPage />;
+  const neighbors = { previous: projects[index - 1], next: projects[index + 1] };
+  return project.slug === 'roam' ? <RoamCase project={project} previous={neighbors.previous ?? projects.at(-1)} next={neighbors.next} />
+    : <CaseDocument key={project.slug} project={project} {...neighbors} />;
 }
 
 export function NotFoundPage() {

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ProjectCover } from '../../data/types';
 import { publicAsset } from '../publicAsset';
 
-export function ProjectMedia({ cover, eager = false }: { cover: ProjectCover; eager?: boolean }) {
+export function ProjectMedia({ cover, eager = false, size }: { cover: ProjectCover; eager?: boolean; size?: readonly [number, number] }) {
   const [failedSource, setFailedSource] = useState<string>();
 
   if (cover.status === 'placeholder' || failedSource === cover.src) {
@@ -13,6 +13,8 @@ export function ProjectMedia({ cover, eager = false }: { cover: ProjectCover; ea
     <img
       src={publicAsset(cover.src)}
       alt={cover.alt}
+      width={size?.[0]}
+      height={size?.[1]}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onError={() => setFailedSource(cover.src)}

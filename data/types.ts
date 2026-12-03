@@ -34,7 +34,12 @@ export interface CaseGallery {
   visuals: readonly CaseVisual[];
 }
 
-export interface CaseVisual { cover: ProjectCover; caption: string; detail?: 'scroll' }
+export interface CaseVisual {
+  cover: ProjectCover;
+  caption: string;
+  detail?: 'scroll';
+  size?: readonly [width: number, height: number];
+}
 
 export interface Project {
   slug: string;
@@ -45,4 +50,18 @@ export interface Project {
   demo?: { url: string; label: string };
   video?: { src: string; caption: string };
   caseStudy?: CaseStudy;
+}
+
+export interface EditorialChapter {
+  id: string;
+  title: string;
+  english: string;
+  number: string;
+}
+
+export interface WalkthroughStep {
+  title: string;
+  task: string;
+  decision: string;
+  visuals: readonly CaseVisual[];
 }
