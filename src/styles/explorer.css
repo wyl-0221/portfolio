@@ -84,17 +84,15 @@
 
 #archive-title {
   margin: 0.45rem 0 0.65rem;
-  font: 400 clamp(3.1rem, 10vw, 4.55rem) / 0.92 var(--font-editorial);
-  letter-spacing: -0.023em;
+  font: 600 clamp(2.15rem, 8.25vw, 3.35rem) / 1 var(--font-sans);
+  letter-spacing: -0.055em;
 }
 
 #archive-title em {
-  display: inline-block;
-  margin-inline-start: 0.035em;
-  transform: translateY(0.105em);
+  font-style: normal;
 }
 
-.canvas-world #archive-title { font-size: 5.15rem; }
+.canvas-world #archive-title { font-size: 3.5rem; }
 
 .archive-credit {
   display: flex;

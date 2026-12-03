@@ -37,7 +37,7 @@ npm run preview
 | GSAP Timeline | 编排档案封套、样张共享位置与导航进场 |
 | Lucide | 有明确交互用途时再引入 |
 
-运行时读取本地 TypeScript 数据，无服务端和数据库。界面字体与编辑题头使用的 Instrument Serif 正体、斜体经 Fontsource 随构建自托管。
+运行时读取本地 TypeScript 数据，无服务端和数据库。Inter、Noto Sans SC 与 IBM Plex Mono 经 Fontsource 随构建自托管。
 
 ## 目录结构
 

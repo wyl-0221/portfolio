@@ -5,8 +5,6 @@ import { App } from './App';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-sc';
 import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/explorer.css';
