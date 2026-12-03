@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { profile } from '../../data/profile';
 import { LineIcon } from './LineIcon';
 
-function SiteHeader({ casePage, contactPage }: { casePage: boolean; contactPage: boolean }) {
+function SiteHeader({ casePage, contactPage, search }: { casePage: boolean; contactPage: boolean; search: string }) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -17,7 +17,7 @@ function SiteHeader({ casePage, contactPage }: { casePage: boolean; contactPage:
         <nav aria-label="主导航">
           <div className="site-nav-pages">
             <NavLink to="/" end>Explorer</NavLink>
-            {casePage ? <Link to="/index" aria-current="location">Index</Link> : <NavLink to="/index">Index</NavLink>}
+            {casePage ? <Link to={{ pathname: '/index', search }} aria-current="location">Index</Link> : <NavLink to="/index">Index</NavLink>}
             <NavLink to="/lab">Lab</NavLink>
             {contactPage ? <Link to="/about">About</Link> : <NavLink to="/about" end>About</NavLink>}
           </div>
@@ -31,7 +31,7 @@ function SiteHeader({ casePage, contactPage }: { casePage: boolean; contactPage:
 }
 
 export function SiteLayout() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
   const previousPath = useRef(pathname);
   const path = pathname.replace(/\/+$/, '') || '/';
   const explorer = path === '/';
@@ -54,7 +54,7 @@ export function SiteLayout() {
   return (
     <div className={explorer ? 'site-frame explorer-frame' : 'site-frame'}>
       <a className="skip-link" href="#main-content">跳至主要内容</a>
-      <SiteHeader casePage={path.startsWith('/projects/')} contactPage={contactPage} />
+      <SiteHeader casePage={path.startsWith('/projects/')} contactPage={contactPage} search={search} />
       <main id="main-content" className={explorer ? 'explorer-main' : undefined} tabIndex={-1}>
         <Outlet />
       </main>

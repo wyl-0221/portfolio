@@ -11,6 +11,9 @@ const midpoint = (a: Point, b: Point) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) /
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// This snapshot lives for the current document so navigation can leave and return to the same view.
+let savedCamera: Camera | undefined;
+
 export function useCamera(active: boolean) {
   const surface = useRef<HTMLElement>(null);
   const viewRef = useRef<Viewport>({ width: 1440, height: 750 });
@@ -95,7 +98,7 @@ export function useCamera(active: boolean) {
       setView(viewRef.current);
       if (!measured.current) {
         measured.current = true;
-        commit(openingCamera(viewRef.current));
+        commit(savedCamera ?? openingCamera(viewRef.current));
       } else commit(cameraRef.current);
     };
 
@@ -103,6 +106,7 @@ export function useCamera(active: boolean) {
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => {
+      savedCamera = cameraRef.current;
       observer.disconnect();
       pointers.current.clear();
       stop();

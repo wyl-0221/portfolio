@@ -18,10 +18,12 @@ import { PageMetadata } from '../components/PageMetadata';
 const compactQuery = '(width < 56rem)';
 type Exhibit = (typeof exhibits)[number];
 type Focus = { item: Exhibit; origin: PickupOrigin };
+type ExplorerMode = 'spatial' | 'sheet';
+let savedMode: ExplorerMode | undefined;
 
 export function ExplorerPage() {
   const [compact, setCompact] = useState(() => matchMedia(compactQuery).matches);
-  const [mode, setMode] = useState<'spatial' | 'sheet'>();
+  const [mode, setMode] = useState<ExplorerMode | undefined>(() => savedMode);
   const [introActive, setIntroActive] = useState(() => !hasSeenArchiveIntro() && !matchMedia(introMotionQuery).matches);
   const stage = useRef<HTMLDivElement>(null);
   const archiveTitle = useRef<HTMLHeadingElement>(null);
@@ -84,7 +86,8 @@ export function ExplorerPage() {
   function switchMode() {
     setHovered(null);
     setKeyboardFocus(null);
-    setMode(spatial ? 'sheet' : 'spatial');
+    savedMode = spatial ? 'sheet' : 'spatial';
+    setMode(savedMode);
   }
 
   function keyboard(event: KeyboardEvent<HTMLElement>) {
