@@ -6,6 +6,7 @@ import { ProjectMedia } from '../components/ProjectMedia';
 import { ProjectDemoLink } from '../components/ProjectDemoLink';
 import { PageMetadata } from '../components/PageMetadata';
 import { publicAsset } from '../publicAsset';
+import { LineIcon } from '../components/LineIcon';
 
 const chapterLabels = {
   role: '个人职责',
@@ -28,7 +29,7 @@ function CaseImage({ visual, onExpand, eager = false }: {
     <figure className="case-image">
       <button type="button" onClick={() => onExpand(visual)} aria-label={`放大查看：${visual.caption}`}>
         <ProjectMedia cover={visual.cover} eager={eager} />
-        <span aria-hidden="true">放大 ↗</span>
+        <span aria-hidden="true"><LineIcon name="expand" /> 放大</span>
       </button>
       <figcaption>{visual.caption}</figcaption>
     </figure>
@@ -50,7 +51,7 @@ function ImageDialog({ visual, onClose }: { visual: CaseVisual; onClose: () => v
   return (
     <dialog className="case-image-dialog" ref={dialog} data-detail={visual.detail} aria-labelledby="enlarged-title"
       onCancel={(event) => { event.preventDefault(); onClose(); }}>
-      <header><p id="enlarged-title">{visual.caption}</p><button type="button" autoFocus onClick={onClose}>关闭</button></header>
+      <header><p id="enlarged-title">{visual.caption}</p><button className="ui-button" type="button" autoFocus onClick={onClose}><LineIcon name="close" /> 关闭</button></header>
       <ProjectMedia cover={visual.cover} eager />
     </dialog>
   );
@@ -103,7 +104,7 @@ function CaseDocument({ project, previous, next }: { project: Project; previous?
         <div><p className="editorial-kicker">{project.category}</p><h1>{project.title}</h1><p>{project.summary}</p></div>
         <div className="case-heading-actions">
           <ProjectDemoLink demo={project.demo} />
-          <Link to={{ pathname: '/index', search }}>返回作品档案</Link>
+          <Link className="ui-link" to={{ pathname: '/index', search }}>返回作品档案</Link>
         </div>
       </header>
       {video ? (

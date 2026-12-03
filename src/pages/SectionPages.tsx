@@ -4,6 +4,7 @@ import { labEntries } from '../../data/lab';
 import { PageMetadata } from '../components/PageMetadata';
 import { ProjectMedia } from '../components/ProjectMedia';
 import { publicAsset } from '../publicAsset';
+import { LineIcon } from '../components/LineIcon';
 
 export function LabPage() {
   return (
@@ -11,7 +12,7 @@ export function LabPage() {
       <PageMetadata title="Lab" description="王右琳的 AI 图像、动画、Codex Agent 与创意编程实验。" />
       <header className="editorial-head">
         <div><p className="editorial-kicker" lang="en">Lab</p><h1>创意实验</h1><p>从图像生成到网页实现，记录设计如何被做出来。</p></div>
-        <Link to="/index">浏览作品档案 ↗</Link>
+        <Link className="ui-link" to="/index">浏览作品档案 <LineIcon name="external" /></Link>
       </header>
       {labEntries.map((entry) => (
         <article className="lab-entry" key={entry.id} id={entry.id} aria-labelledby={entry.id + '-title'}>
@@ -20,7 +21,7 @@ export function LabPage() {
             <h2 id={entry.id + '-title'}>{entry.title}</h2>
             <p>{entry.description}</p>
             <ol>{entry.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-            {entry.projectSlug && <Link to={`/projects/${entry.projectSlug}`}>查看相关项目 ↗</Link>}
+            {entry.projectSlug && <Link className="ui-link" to={`/projects/${entry.projectSlug}`}>查看相关项目 <LineIcon name="external" /></Link>}
           </div>
           <div className="lab-media">{entry.media.map((cover) => <figure key={cover.src}><ProjectMedia cover={cover} /></figure>)}</div>
         </article>

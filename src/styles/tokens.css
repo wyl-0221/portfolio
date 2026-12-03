@@ -1,19 +1,21 @@
 :root {
   --color-background: #F2EFE7;
-  --color-secondary-surface: #E3DFD4;
-  --color-text: #303631;
+  --color-secondary-surface: #DDD8CA;
+  --color-text: #292E2B;
   --color-accent: #7488AB;
   --color-content-surface: #FCFAF4;
   --color-focus: var(--color-text);
   --color-border: #CFC7B8;
   --color-tag-paper: #D4CBB8;
-  --color-index-text: #516587;
+  --color-index-text: #526B89;
+  --color-print-mark: #A44D39;
   --paper-ui: #F5F1E8;
   --texture-paper: url('/textures/paper-fibers.webp');
 
   --font-sans: "Inter Variable", "Noto Sans SC Variable", system-ui, "Microsoft YaHei", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-publication: "Instrument Serif", Georgia, "Songti SC", STSong, SimSun, "Noto Serif CJK SC", serif;
 
   --text-meta: 0.8125rem;
   --text-label: 0.875rem;
@@ -44,6 +46,8 @@
   --layer-nav: 10;
   --layer-overlay: 20;
   --layer-skip-link: 30;
+  --control-size: 2.75rem;
+  --site-chrome-height: 4.5rem;
 
   --duration-feedback: 120ms;
   --duration-focus: 360ms;

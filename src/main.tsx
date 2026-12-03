@@ -15,6 +15,7 @@ import './styles/archive-intro.css';
 import './styles/archive-reading.css';
 import './styles/exhibit-preview.css';
 import './styles/editorial.css';
+import './styles/publication.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import type { Project, ProjectCover } from '../../../data/types';
 import { ProjectMedia } from '../ProjectMedia';
 import { ProjectDemoLink } from '../ProjectDemoLink';
+import { LineIcon } from '../LineIcon';
 import { PaperMaterial } from './PaperMaterial';
 import type { exhibitPose } from './exhibitPose';
 
@@ -132,8 +133,8 @@ export function ArchiveReading({ project, number, samples, origin, onExit }: Pro
         <div className="reading-scroll">
           <div className="reading-imprint">
             <span lang="en">Project archive / {number}</span>
-            <button className="reading-close" ref={closeControl} type="button" onClick={() => dismiss.current()}>
-              关闭档案 <kbd>Esc</kbd>
+            <button className="reading-close ui-button" ref={closeControl} type="button" onClick={() => dismiss.current()}>
+              <LineIcon name="close" /> 关闭档案 <kbd>Esc</kbd>
             </button>
           </div>
           <div className="reading-spread">
@@ -155,8 +156,8 @@ export function ArchiveReading({ project, number, samples, origin, onExit }: Pro
                         turn(event.key === 'ArrowLeft' ? -1 : 1);
                       }
                     }}>
-                    <button type="button" aria-label="上一张样张" aria-controls="reading-sample" onClick={() => turn(-1)}>←</button>
-                    <button type="button" aria-label="下一张样张" aria-controls="reading-sample" onClick={() => turn(1)}>→</button>
+                    <button type="button" className="ui-button ui-icon-button" aria-label="上一张样张" data-tooltip="上一张样张" aria-controls="reading-sample" onClick={() => turn(-1)}><LineIcon name="previous" /></button>
+                    <button type="button" className="ui-button ui-icon-button" aria-label="下一张样张" data-tooltip="下一张样张" aria-controls="reading-sample" onClick={() => turn(1)}><LineIcon name="next" /></button>
                   </div>
                 </figcaption>
               )}
@@ -167,7 +168,7 @@ export function ArchiveReading({ project, number, samples, origin, onExit }: Pro
               <p className="reading-summary">{project.summary}</p>
               <div className="reading-actions">
                 <ProjectDemoLink demo={project.demo} />
-                <Link className="reading-case" to={`/projects/${project.slug}`}>查看完整案例</Link>
+                <Link className="reading-case ui-link" to={`/projects/${project.slug}`}>查看完整案例</Link>
               </div>
             </div>
           </div>

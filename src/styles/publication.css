@@ -1,0 +1,194 @@
+.line-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  min-block-size: var(--control-size);
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--ui-border, var(--color-border));
+  border-radius: 0;
+  background: var(--ui-surface, var(--color-content-surface));
+  color: var(--ui-ink, var(--color-text));
+  font: 500 var(--text-label) / 1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-feedback), border-color var(--duration-feedback), color var(--duration-feedback);
+}
+.ui-button:hover:not(:disabled) { background: var(--ui-hover, var(--color-secondary-surface)); }
+.ui-button:active:not(:disabled) { background: var(--ui-pressed, #d1c9b8); border-color: currentColor; }
+.ui-button[aria-pressed='true'], .ui-primary {
+  --ui-surface: var(--color-index-text);
+  --ui-ink: var(--color-content-surface);
+  --ui-border: var(--color-index-text);
+  --ui-hover: #405671;
+  --ui-pressed: #33465d;
+}
+.ui-button:disabled { opacity: 0.46; cursor: default; }
+.ui-icon-button { inline-size: var(--control-size); padding: 0; flex: none; }
+.ui-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38em;
+  min-block-size: var(--control-size);
+  color: var(--color-index-text);
+  text-decoration-line: underline;
+  text-underline-offset: 0.24em;
+}
+.ui-link:hover { color: var(--color-text); }
+.ui-link:active { color: var(--color-print-mark); }
+.ui-link .line-icon { inline-size: 0.9em; block-size: 0.9em; }
+
+[data-tooltip] { position: relative; }
+[data-tooltip]::after {
+  position: absolute;
+  z-index: 9;
+  inset: auto auto calc(100% + 0.45rem) 50%;
+  inline-size: max-content;
+  max-inline-size: 14rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #565b57;
+  background: var(--color-text);
+  color: var(--color-content-surface);
+  font: var(--text-meta) / 1.4 var(--font-sans);
+  content: attr(data-tooltip);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: -50% 0;
+  transition: opacity var(--duration-feedback);
+}
+[data-tooltip]:focus-visible::after, [data-tooltip]:has(:focus-visible)::after { opacity: 1; visibility: visible; }
+@media (hover: hover) and (pointer: fine) {
+  [data-tooltip]:hover:not(:disabled)::after { opacity: 1; visibility: visible; transition-delay: 320ms; }
+}
+details[open] > [data-tooltip]::after { visibility: hidden; }
+
+:root:has(.site-frame:not(.explorer-frame)) { scroll-padding-top: var(--site-chrome-height); }
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--layer-nav);
+  flex-shrink: 0;
+  min-block-size: var(--site-chrome-height);
+  padding-inline: var(--site-gutter);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+.site-header-inner {
+  min-block-size: calc(var(--site-chrome-height) - 1px);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1.5rem;
+}
+.explorer-frame .site-header {
+  position: relative;
+  border-block-end-color: transparent;
+}
+.explorer-frame .site-header-inner {
+  max-inline-size: none;
+  min-block-size: calc(var(--site-chrome-height) - 17px);
+  margin-block: 8px;
+  padding-inline: 0.85rem;
+  border: 1px solid var(--color-border);
+  background: var(--paper-ui);
+}
+.site-brand {
+  min-block-size: var(--control-size);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+.site-brand:hover .site-brand-mark { border-color: var(--color-index-text); }
+.site-brand-mark {
+  inline-size: 2.05rem;
+  block-size: 2.05rem;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 1px solid var(--color-border);
+  font: 400 1.55rem / 1 var(--font-editorial);
+  letter-spacing: -0.075em;
+  padding-inline-end: 0.18rem;
+}
+.site-brand-mark span {
+  position: absolute;
+  color: var(--color-print-mark);
+  inset: auto 0.18rem 0.12rem auto;
+}
+.site-brand-text { display: grid; gap: 0.1rem; line-height: 1.25; }
+.site-brand-name { font-weight: 600; font-size: 0.96rem; letter-spacing: 0.06em; }
+.site-identity { font-size: 0.72rem; color: var(--color-index-text); }
+.site-header nav, .site-nav-pages { display: flex; align-items: center; }
+.site-header nav { gap: clamp(0.45rem, 2vw, 1.65rem); }
+.site-nav-pages { gap: clamp(0.32rem, 1.5vw, 1.25rem); }
+.site-nav-pages a {
+  display: inline-grid;
+  align-items: center;
+  min-block-size: var(--control-size);
+  position: relative;
+  padding-inline: 0.28rem;
+  font: 500 var(--text-label) / 1.2 var(--font-sans);
+  text-decoration: none;
+}
+.site-nav-pages a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.28rem 0.43rem;
+  block-size: 1px;
+  background: currentColor;
+  opacity: 0;
+}
+.site-nav-pages a:hover, .site-nav-pages a:focus-visible { color: var(--color-index-text); }
+.site-nav-pages a:is(:hover, [aria-current])::after { opacity: 1; }
+.site-nav-pages a[aria-current] { color: var(--color-index-text); font-weight: 600; }
+.site-nav-pages a:active { background: var(--color-secondary-surface); }
+.site-contact { gap: 0.4rem; }
+.site-contact .line-icon { inline-size: 1rem; block-size: 1rem; }
+.site-contact[aria-current] {
+  --ui-border: var(--color-index-text);
+  --ui-ink: var(--color-index-text);
+  --ui-surface: #eae8df;
+}
+.ui-project-number {
+  border-inline-end: 1px solid var(--color-border);
+  align-self: stretch;
+  padding-inline-end: 0.55rem;
+}
+.reading-content h2 {
+  font-family: var(--font-publication);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.reading-imprint { border-block-end-color: var(--color-text); }
+.reading-close kbd {
+  margin-inline-start: 0.22rem;
+  padding-inline-start: 0.45rem;
+  color: var(--color-index-text);
+  border-inline-start: 1px solid var(--color-border);
+}
+.reading-sample-controls button + button { border-inline-start: 0; }
+.reading-sample-controls .ui-button:focus-visible { z-index: 1; }
+
+@media (max-width: 48rem) {
+  :root { --site-chrome-height: 6.5rem; }
+  .site-header-inner {
+    align-content: center;
+    align-items: start;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .explorer-frame .site-header-inner { padding-inline: 0.55rem; }
+  .site-header nav { align-self: stretch; justify-content: space-between; }
+  .site-contact { padding-inline: 0.48rem; }
+  .site-nav-pages a, .site-contact { font-size: 0.78rem; }
+}

@@ -163,7 +163,7 @@ export function ArchiveIntro({ stage, spatial, onComplete }: Props) {
         </div>
       </div>
       <div className={spatial ? 'canvas-world intro-flight' : 'contact-sheet intro-flight'} ref={layer} inert aria-hidden="true" />
-      <button className="intro-skip" type="button" ref={skip} onClick={onComplete}>跳过开屏</button>
+      <button className="intro-skip ui-button" type="button" ref={skip} onClick={onComplete}>跳过开屏</button>
     </div>
   );
 }

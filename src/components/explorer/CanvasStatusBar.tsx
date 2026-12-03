@@ -7,6 +7,7 @@ import { projects } from '../../../data/projects';
 import { clamp, maxZoom, minZoom, viewportRect, zoomBand } from './camera';
 import type { Point } from './camera';
 import type { CanvasController } from './useCamera';
+import { LineIcon } from '../LineIcon';
 
 function mapStyle(rect: WorldRect) {
   return {
@@ -84,11 +85,13 @@ function CanvasMiniMap({ controller, projectId }: { controller: CanvasController
 
   const current = viewportRect(controller.camera, controller.view);
   return (
-    <button type="button" className="canvas-minimap" aria-label="画布小地图，点击定位或拖动视口，键盘激活时查看总览" onClick={locate}
-      onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
-      <MapMarkers projectId={projectId} />
-      <span ref={viewBox} className="map-viewport" style={mapStyle(current)} />
-    </button>
+    <div className="canvas-map-group" data-tooltip="小地图 · 点击或拖动定位">
+      <button type="button" className="canvas-minimap" aria-label="画布小地图，点击定位或拖动视口，键盘激活时查看总览" onClick={locate}
+        onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
+        <MapMarkers projectId={projectId} />
+        <span ref={viewBox} className="map-viewport" style={mapStyle(current)} />
+      </button>
+    </div>
   );
 }
 
@@ -101,11 +104,11 @@ function RegionPicker({ controller }: { controller: CanvasController }) {
       event.currentTarget.open = false;
       event.currentTarget.querySelector('summary')?.focus();
     }}>
-      <summary>分区</summary>
+      <summary className="ui-button ui-icon-button" aria-label="项目分区" data-tooltip="项目分区"><LineIcon name="index" /></summary>
       <ul>
         {archiveRegions.map((region) => (
           <li key={region.id}>
-            <button type="button" onClick={(event) => {
+            <button type="button" className="ui-button" onClick={(event) => {
               const details = event.currentTarget.closest('details');
               if (details) {
                 details.open = false;
@@ -134,23 +137,26 @@ export function CanvasStatusBar({ controller, spatial, reset, projectId }: {
     <footer className="canvas-status">
       {spatial && (
         <p id="canvas-keys" className="canvas-guide">
+          <LineIcon name="move" />
           <span className="canvas-guide-pointer">拖动探索 <span>·</span> 滚轮缩放</span>
           <span className="canvas-guide-touch">拖动探索 <span>·</span> 双指缩放</span>
           <span className="visually-hidden">。键盘方向键平移，加减号缩放，Home 或数字零重置。</span>
         </p>
       )}
-      <Link className="canvas-index" to="/index">作品索引 <span lang="en">Index</span></Link>
+      <Link className="canvas-index ui-link" to="/index"><LineIcon name="grid" /> 作品索引</Link>
       {spatial && (
         <div className="canvas-tools">
-          <CanvasMiniMap controller={controller} projectId={projectId} />
-          <div className="canvas-buttons" role="group" aria-label="画布缩放与重置">
+          <div className="canvas-buttons" role="group" aria-label="画布定位">
             <RegionPicker controller={controller} />
-            <button type="button" onClick={controller.overview} aria-label="全局总览">总览</button>
-            <button type="button" aria-label="缩小" disabled={zoom <= minZoom + 0.001} onClick={() => controller.zoomBy(1 / 1.2)}>−</button>
-            <output className="canvas-zoom" aria-label="缩放比例" aria-live="off">{Math.round(zoom * 100)}% <span>{bandLabels[zoomBand(zoom)]}</span></output>
-            <button type="button" aria-label="放大" disabled={zoom >= maxZoom - 0.001} onClick={() => controller.zoomBy(1.2)}>+</button>
-            <button type="button" className="canvas-reset" aria-label="重置视图" onClick={reset}>重置</button>
+            <button type="button" className="ui-button ui-icon-button" onClick={controller.overview} aria-label="全局总览" data-tooltip="全局总览"><LineIcon name="overview" /></button>
+            <button type="button" className="ui-button ui-icon-button canvas-reset" aria-label="重置视图" data-tooltip="重置视图 · Home" onClick={reset}><LineIcon name="reset" /></button>
           </div>
+          <div className="canvas-buttons" role="group" aria-label="画布缩放">
+            <button type="button" className="ui-button ui-icon-button" aria-label="缩小" data-tooltip="缩小" disabled={zoom <= minZoom + 0.001} onClick={() => controller.zoomBy(1 / 1.2)}><LineIcon name="minus" /></button>
+            <output className="canvas-zoom" aria-label="缩放比例" aria-live="off">{Math.round(zoom * 100)}% <span>{bandLabels[zoomBand(zoom)]}</span></output>
+            <button type="button" className="ui-button ui-icon-button" aria-label="放大" data-tooltip="放大" disabled={zoom >= maxZoom - 0.001} onClick={() => controller.zoomBy(1.2)}><LineIcon name="plus" /></button>
+          </div>
+          <CanvasMiniMap controller={controller} projectId={projectId} />
         </div>
       )}
     </footer>

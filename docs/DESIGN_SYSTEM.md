@@ -2,7 +2,7 @@
 
 ## 艺术指导
 
-Spatial Archive × Contact Sheet 融合 Tactile Editorial。Explorer 以当代设计师工作台为参照，把真实作品当作印刷样张、独立纸页和过程档案编排。首要视觉信息是展品的尺度、留白与叠压关系。导航、探索提示和控制器维持克制，作品保留原有色彩。
+Spatial Archive × Independent Publication。Explorer 保留纸张档案工作台，真实作品以印刷样张、过程页与独立纸签编排。Index、Case Study、Lab 和 About 共用均匀低纹理的暖白刊物纸面，保留作品原色。
 
 初始画布采用近景。Selected Works 编辑题头和 ROAM 手机界面分镜位于左侧，MORPHÉ 官网首屏与 POPPIQ 夏季主 KV 位于中央，后者配单品海报。卢沟桥狮子 IP 从右缘进入视野，TACT-90 和关联资料位于左下，海丝网页和动画设定向下延展。Index 与样张目录均可打开八个项目。
 
@@ -11,11 +11,12 @@ Spatial Archive × Contact Sheet 融合 Tactile Editorial。Explorer 以当代�
 | 角色 | 变量 | 值 |
 | --- | --- | --- |
 | 暖灰艺术纸底 | color-background | #F2EFE7 |
-| 次级档案纸 | color-secondary-surface | #E3DFD4 |
+| 次级档案纸 | color-secondary-surface | #DDD8CA |
 | 独立标签纸 | color-tag-paper | #D4CBB8 |
-| 石墨文字 | color-text | #303631 |
+| 石墨文字 | color-text | #292E2B |
 | 索引蓝 | color-accent | #7488AB |
-| 深索引蓝 | color-index-text | #516587 |
+| 深索引蓝 | color-index-text | #526B89 |
+| 印刷标记 | color-print-mark | #A44D39 |
 | 纸面内容 | color-content-surface | #FCFAF4 |
 
 纸纤维与低对比颗粒预生成至单张 WebP，叠加在底面和部分纸页。规则点阵移除。用细微自然色差、薄白边、局部不规则裁边和近距离接触阴影表现纸质。光线变化来自静态背景，避免污渍、明显泛黄和夸张撕裂。索引蓝负责定位、选中和裁切标记，较小的文字使用深索引蓝或石墨色，重要状态同时提供文字、轮廓或字重。
@@ -23,6 +24,11 @@ Spatial Archive × Contact Sheet 融合 Tactile Editorial。Explorer 以当代�
 印刷纸、撕边标签、描图纸与折角资料复用独立的纸张材质层。六种固定 Alpha 轮廓裁切纸面，预渲染的同形阴影随世界坐标移动。折痕暗部和高光位于作品图与文字下方。参见[纸材与实拍替换清单](PAPER_MATERIALS.md)。
 
 ## 编辑组件
+
+- 页面题头和重点章节使用 Instrument Serif 英文展示字与系统中文宋体回退。中文正文与控件使用 Noto Sans SC，拉丁正文使用 Inter，编号和刊物小标题使用 IBM Plex Mono。Explorer 的 Selected Works 保留原排版。
+- 全站共用个人字标、导航与线性图标。Explorer 导航使用独立纸签，阅读页面导航吸附于顶部。案例详情在 Index 保留上级定位，Contact 区有独立当前状态。
+- 默认与次级控件使用细边纸面，主入口采用深索引蓝，图标按钮保留明确触达区域与操作名称。悬停、按压、选中、禁用及键盘焦点均有对应反馈。短提示供鼠标和键盘查看，移动端依靠控件名称及可见标签。
+- Explorer 底部深墨色工具条按定位、缩放和小地图分组。拖动提示在工具条旁保留，工具条沿用已有相机状态与交互。图注、项目编号和章节以细线与索引字色组织。
 
 - TACT-90 的硬件渲染保留薄边与裁切角标。ROAM 的三帧手机界面置于深色分镜条内，另配微斜的独立纸签。MORPHÉ 与海丝网页使用窄边印刷页，海丝界面分镜采用连续胶片。新闻游戏的哑光照片使用独立档案签。
 - 握持草图使用半透明描图纸，线框用低对比草稿纸，分解渲染使用带竖向索引的独立资料页，图像实验保留薄相纸边。平放使用贴边阴影，悬停抬升时扩大阴影范围。

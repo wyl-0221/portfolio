@@ -114,7 +114,7 @@ export function ExplorerPage() {
       <div className="atlas-workbench" ref={stage} inert={introActive} data-intro-active={introActive || undefined} data-mode={spatial ? 'spatial' : 'sheet'}>
         <div className="archive-masthead">
           {!spatial && <ArchiveHeading headingRef={archiveTitle} />}
-          <button type="button" className="archive-switch" onClick={switchMode}>{spatial ? '样张目录' : '空间探索'}</button>
+          <button type="button" className="archive-switch ui-button" onClick={switchMode}>{spatial ? '样张目录' : '空间探索'}</button>
         </div>
         <SpatialCanvas spatial={spatial} headingRef={archiveTitle} controller={controller} selected={focus?.item.id ?? null}
           related={related} onHover={setHovered} onKeyboardFocus={setKeyboardFocus}
