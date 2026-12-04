@@ -1,23 +1,8 @@
 import { roamGalleries } from './roam-ui';
-import type { CaseVisual, EditorialChapter, WalkthroughStep } from './types';
-
-export const roamChapters = [
-  { id: 'opening', number: '01', title: '项目概述', english: 'Project Opening' },
-  { id: 'challenge', number: '02', title: '场景挑战', english: 'Design Challenge' },
-  { id: 'research', number: '03', title: '研究与洞察', english: 'Research & Insights' },
-  { id: 'strategy', number: '04', title: '产品策略', english: 'Product Strategy' },
-  { id: 'interaction', number: '05', title: '核心交互', english: 'Interaction Experience' },
-  { id: 'cross-platform', number: '06', title: '跨端设计', english: 'Cross-platform Design' },
-  { id: 'evolution', number: '07', title: '方案迭代', english: 'Design Evolution' },
-  { id: 'design-spec', number: '08', title: '设计系统', english: 'Design System' },
-  { id: 'outcome', number: '09', title: '成果与反思', english: 'Outcome & Reflection' },
-] as const satisfies readonly EditorialChapter[];
+import type { CaseVisual, WalkthroughStep } from './types';
 
 export const roamOpening = {
-  headline: ['Travel', 'Together.'] as const,
-  name: '一起漫游',
   goal: '让同行者共同选地点、做决定，并在出发后看到同一份最新行程。',
-  field: '产品设计 · 旅行协作',
   platform: '移动端 App + 网页端 Web',
   delivery: '跨端高保真界面、交互方案与组件规范',
 };
@@ -38,11 +23,11 @@ export const journey = [
 export const researchPlates: Record<'personas' | 'journey', CaseVisual> = {
   personas: {
     cover: { status: 'ready', src: '/projects/roam/research-personas.png', alt: '原稿中的两类假设角色，旅行组织者与普通参与者' },
-    caption: '图 03a · 假设角色原稿节选，作品集第 8 页', size: [1722, 459], detail: 'scroll',
+    caption: '假设角色原稿节选，作品集第 8 页', size: [1722, 459], detail: 'scroll',
   },
   journey: {
     cover: { status: 'ready', src: '/projects/roam/research-journey.png', alt: '原项目旅程图，从旅行发起、信息收集、意见协调到行程制定与旅行执行' },
-    caption: '图 03b · 五阶段旅程推演节选，作品集第 11 页', size: [1756, 562], detail: 'scroll',
+    caption: '五阶段旅程推演节选，作品集第 11 页', size: [1756, 562], detail: 'scroll',
   },
 };
 
@@ -101,9 +86,9 @@ export const sharedProjectObjects = ['成员', '地点与收藏', '偏好与投�
 
 export const platformRoles = [
   { name: 'App', title: '协作与旅途中查看', work: '发现并收藏地点、逐地点表达偏好、查看当天行程与变更。',
-    tasks: ['收藏地点', '表达偏好', '查看行程与变更'], visuals: plates('app-itinerary-overview') },
+    visuals: plates('app-itinerary-overview') },
   { name: 'Web', title: '规划与偏好对照', work: '从共享收藏拖入时间轴、结合地图校对路线，并对照成员偏好。',
-    tasks: ['地图与时间轴编排', '校对路线', '对照成员偏好'], visuals: plates('web-map') },
+    visuals: plates('web-map') },
 ];
 
 export const evolutions = [

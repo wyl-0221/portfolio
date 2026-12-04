@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import type { CaseGallery, CaseStudy, CaseVisual, Project } from '../../data/types';
 import { projects } from '../../data/projects';
@@ -8,7 +8,7 @@ import { PageMetadata } from '../components/PageMetadata';
 import { publicAsset } from '../publicAsset';
 import { CaseImage, ImageDialog } from '../components/case/CaseImage';
 import { useCaseImageBatch } from '../components/case/useCaseImageBatch';
-import { RoamCase } from './RoamCase';
+import { getRoamChapters, roamCaseCover, roamWalkthroughPlates } from './RoamCase';
 
 const chapterLabels = {
   role: '个人职责',
@@ -50,26 +50,37 @@ function DesignSpec({ spec, onExpand }: {
 }
 
 function CaseDocument({ project, previous, next }: { project: Project; previous?: Project; next?: Project }) {
-  const { search } = useLocation();
+  const { search, hash } = useLocation();
   const article = useRef<HTMLElement>(null);
-  const imagesReady = useCaseImageBatch(article);
+  const roam = project.slug === 'roam';
+  const imagesReady = useCaseImageBatch(article, roam ? roamWalkthroughPlates : undefined);
   const [enlarged, setEnlarged] = useState<CaseVisual | null>(null);
   const { cover, video, caseStudy } = project;
-  const chapters = (Object.keys(chapterLabels) as (keyof typeof chapterLabels)[])
+  const chapters = roam && caseStudy ? getRoamChapters(caseStudy) : (Object.keys(chapterLabels) as (keyof typeof chapterLabels)[])
     .map((id) => ({ id, label: chapterLabels[id], body: caseStudy?.[id] }))
-    .filter(({ body }) => body?.trim());
+    .filter(({ body }) => body?.trim())
+    .map(({ id, label, body }) => ({ id, label, render: () => <p>{body}</p> }));
   const galleryGroups: readonly CaseGallery[] = [
     { id: 'design-gallery', title: '成果样张', visuals: caseStudy?.gallery ?? [] },
     ...(caseStudy?.galleryGroups ?? []),
   ];
-  const galleries = galleryGroups.map((group) => ({ ...group, visuals: group.visuals.filter(({ cover }) => cover.status === 'ready') }))
+  const galleries = (roam ? [] : galleryGroups).map((group) => ({ ...group, visuals: group.visuals.filter(({ cover }) => cover.status === 'ready') }))
     .filter(({ visuals }) => visuals.length > 0);
   const processVisual = caseStudy?.processVisual?.cover.status === 'ready' ? caseStudy.processVisual : undefined;
+  const standaloneSpec = roam ? undefined : caseStudy?.designSpec;
+  const title = roam ? 'ROAM 一起漫游' : project.title;
+
+  useLayoutEffect(() => {
+    if (!roam || !hash) return;
+    const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
+    return () => cancelAnimationFrame(frame);
+  }, [roam, hash]);
+
   return (
-    <article className="editorial-page case-page" ref={article} data-case-images={imagesReady ? "ready" : "pending"}>
-      <PageMetadata title={project.title} description={project.summary} />
-      <header className="editorial-head case-heading">
-        <div><p className="editorial-kicker">{project.category}</p><h1>{project.title}</h1><p>{project.summary}</p></div>
+    <article className={roam ? 'editorial-page case-page roam-case' : 'editorial-page case-page'} ref={article} data-case-images={imagesReady ? "ready" : "pending"}>
+      <PageMetadata title={title} description={project.summary} />
+      <header className="editorial-head case-heading" id={roam ? 'opening' : undefined}>
+        <div><p className="editorial-kicker">{project.category}</p><h1>{title}</h1><p>{project.summary}</p></div>
         <div className="case-heading-actions">
           <ProjectDemoLink demo={project.demo} />
           <Link className="ui-link" to={{ pathname: '/index', search }}>返回作品档案</Link>
@@ -82,22 +93,22 @@ function CaseDocument({ project, previous, next }: { project: Project; previous?
             poster={cover.status === 'ready' ? publicAsset(cover.src) : undefined} aria-label={video.caption} />
           <figcaption>{video.caption}</figcaption>
         </figure>
-      ) : <CaseImage visual={{ cover, caption: '项目主视觉' }} onExpand={setEnlarged} eager />}
+      ) : <CaseImage visual={roam ? roamCaseCover(cover) : { cover, caption: '项目主视觉' }} onExpand={setEnlarged} eager />}
       <div className="case-layout">
-        {!!(chapters.length || galleries.length || processVisual || caseStudy?.designSpec) && (
+        {!!(chapters.length || galleries.length || processVisual || standaloneSpec) && (
           <nav className="case-chapters" aria-label="案例章节">
             <span className="editorial-kicker">案例章节</span>
             {chapters.map(({ id, label }) => <a key={id} href={'#' + id}>{label}</a>)}
             {processVisual && <a href="#process-visual">过程样张</a>}
             {galleries.map(({ id, title }) => <a key={id} href={'#' + id}>{title}</a>)}
-            {caseStudy?.designSpec && <a href="#design-spec">设计规范</a>}
+            {standaloneSpec && <a href="#design-spec">设计规范</a>}
           </nav>
         )}
         <div className="case-body">
-          {chapters.map(({ id, label, body }) => (
-            <section className="case-section" id={id} key={id} aria-labelledby={id + '-heading'}>
+          {chapters.map(({ id, label, render }) => (
+            <section className="case-section" id={id} key={id} aria-labelledby={id + '-heading'} tabIndex={roam ? -1 : undefined}>
               <h2 id={id + '-heading'}>{label}</h2>
-              <p>{body}</p>
+              {render(setEnlarged)}
             </section>
           ))}
           {processVisual && (
@@ -114,7 +125,7 @@ function CaseDocument({ project, previous, next }: { project: Project; previous?
                 visual={visual} onExpand={setEnlarged} />)}</div>
             </section>
           ))}
-          {caseStudy?.designSpec && <DesignSpec spec={caseStudy.designSpec} onExpand={setEnlarged} />}
+          {standaloneSpec && <DesignSpec spec={standaloneSpec} onExpand={setEnlarged} />}
         </div>
       </div>
       <nav className="case-neighbors" aria-label="相邻项目">
@@ -131,9 +142,8 @@ export function CaseStudyPage() {
   const index = projects.findIndex((project) => project.slug === slug);
   const project = projects[index];
   if (!project) return <NotFoundPage />;
-  const neighbors = { previous: projects[index - 1], next: projects[index + 1] };
-  return project.slug === 'roam' ? <RoamCase project={project} previous={neighbors.previous ?? projects.at(-1)} next={neighbors.next} />
-    : <CaseDocument key={project.slug} project={project} {...neighbors} />;
+  const previous = project.slug === 'roam' ? projects[index - 1] ?? projects.at(-1) : projects[index - 1];
+  return <CaseDocument key={project.slug} project={project} previous={previous} next={projects[index + 1]} />;
 }
 
 export function NotFoundPage() {

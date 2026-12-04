@@ -52,13 +52,6 @@ export interface Project {
   caseStudy?: CaseStudy;
 }
 
-export interface EditorialChapter {
-  id: string;
-  title: string;
-  english: string;
-  number: string;
-}
-
 export interface WalkthroughStep {
   title: string;
   task: string;
