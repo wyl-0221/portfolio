@@ -173,7 +173,7 @@ export function ArchiveReading({ project, number, samples, origin, onExit }: Pro
                     className="ui-button" aria-controls="reading-sample"
                     aria-current={index === activeSample ? 'true' : undefined}
                     onClick={() => setActiveSample(index)}>
-                    <ProjectMedia cover={entry.media[0]} />
+                    <ProjectMedia cover={entry.media[0]} preview />
                     <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   </button>
                 </li>)}

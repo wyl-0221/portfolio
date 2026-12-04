@@ -20,14 +20,14 @@ function placement(rect: WorldRect, angle: number, depth = 0): CSSProperties {
   } as CSSProperties;
 }
 
-function ExhibitMedia({ media }: { media: readonly ProjectCover[] }) {
+function ExhibitMedia({ media, eager = false }: { media: readonly ProjectCover[]; eager?: boolean }) {
   if (media.length === 1) {
-    return <span className="exhibit-media"><ProjectMedia cover={media[0]} eager /></span>;
+    return <span className="exhibit-media"><ProjectMedia cover={media[0]} eager={eager} preview /></span>;
   }
 
   return (
     <span className="exhibit-media exhibit-sequence" style={{ gridTemplateColumns: `repeat(${media.length}, minmax(0, 1fr))` }}>
-      {media.map((cover) => <span className="exhibit-frame" key={cover.src}><ProjectMedia cover={cover} eager /></span>)}
+      {media.map((cover) => <span className="exhibit-frame" key={cover.src}><ProjectMedia cover={cover} eager={eager} preview /></span>)}
     </span>
   );
 }
@@ -52,8 +52,8 @@ const PaperCollection = memo(function PaperCollection({ spatial, selected, relat
         const content = (
           <>
             <PaperMaterial edge="print-trim" />
-            <ExhibitMedia media={item.media ?? [project.cover]} />
-            {insets?.map((cover) => <span className="exhibit-inset" key={cover.src}><ProjectMedia cover={cover} eager /></span>)}
+            <ExhibitMedia media={item.media ?? [project.cover]} eager />
+            {insets?.map((cover) => <span className="exhibit-inset" key={cover.src}><ProjectMedia cover={cover} preview /></span>)}
             <span className="exhibit-caption">
               {item.paper === 'proof' && <PaperMaterial edge="torn-slip" />}
               {item.paper === 'scene' && <PaperMaterial edge="folded-label" />}
@@ -74,7 +74,7 @@ const PaperCollection = memo(function PaperCollection({ spatial, selected, relat
           >
             {preview && item.variant !== 'film-strip' && <span className="exhibit-preview" aria-hidden="true">
               {preview.map((cover) => <span className="exhibit-preview-print" key={cover.src}>
-                <ProjectMedia cover={cover} eager />
+                <ProjectMedia cover={cover} preview />
               </span>)}
             </span>}
             {item.paper === 'specimen' && <PaperMaterial edge="print-trim" backing />}

@@ -14,7 +14,7 @@ export function ContactSheetEntry({ entry, search, eager }: { entry: Entry; sear
     <li className="archive-entry" data-entry={project.slug}
       style={{ '--plate-span': layout?.span ?? 4, '--plate-ratio': layout?.ratio ?? 1.6 } as CSSProperties}>
       <Link className="archive-case" aria-labelledby={id} to={{ pathname: '/projects/' + project.slug, search }}>
-        <span className="archive-plate"><ProjectMedia cover={project.cover} eager={eager} /></span>
+        <span className="archive-plate"><ProjectMedia cover={project.cover} eager={eager} preview /></span>
         <span className="archive-number">{number}</span>
         <h2 className="archive-entry-title" id={id}>{project.title}</h2>
         <span className="archive-discipline">
