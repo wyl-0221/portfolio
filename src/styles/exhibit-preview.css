@@ -7,7 +7,7 @@
 .exhibit-preview-print {
   display: grid;
   padding: 5px;
-  border: 1px solid #cfc8b6;
+  border: 1px solid var(--color-border);
   background: var(--color-content-surface);
 }
 .exhibit-preview-print img {
@@ -33,7 +33,7 @@
   transform: translate(0, 0) rotate(0);
   transition: transform 330ms cubic-bezier(.22,.65,.28,1), opacity 160ms ease-out;
 }
-[data-preview='tact-90'] .exhibit-preview-print { aspect-ratio: 1; background: #e8e4d6; }
+[data-preview='tact-90'] .exhibit-preview-print { aspect-ratio: 1; background: var(--color-secondary-surface); }
 [data-preview='tact-90'] .exhibit-preview-print:last-child { transform: rotate(7deg) translateY(12%); }
 [data-preview='maritime-silk-road'] .exhibit-preview {
   inset: 3% auto auto 4%;
@@ -42,7 +42,7 @@
   gap: 4px;
   width: 88%;
   padding: 4px;
-  background: #343733;
+  background: var(--color-text);
   transform: translateY(0);
   transition: transform 360ms cubic-bezier(.27,.79,.31,1), opacity 180ms ease-out;
 }
@@ -68,7 +68,7 @@
   transition: opacity 160ms ease-out;
 }
 :is([data-preview='morphe'], [data-preview='lugou-bridge-lions']) .exhibit-preview-print {
-  box-shadow: 1px 3px 7px rgb(53 45 33 / 19%);
+  box-shadow: 1px 3px 7px rgb(0 0 0 / 17%);
   transform: translate(calc(var(--drawer-open, 0) * var(--pull-x, 0%)),
     calc(var(--drawer-open, 0) * var(--pull-y, 0%))) rotate(calc(var(--drawer-open, 0) * var(--pull-angle)));
   transition: transform 340ms cubic-bezier(.23,.65,.31,1);

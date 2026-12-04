@@ -21,13 +21,13 @@
   transition: background-color var(--duration-feedback), border-color var(--duration-feedback), color var(--duration-feedback);
 }
 .ui-button:hover:not(:disabled) { background: var(--ui-hover, var(--color-secondary-surface)); }
-.ui-button:active:not(:disabled) { background: var(--ui-pressed, #d1c9b8); border-color: currentColor; }
+.ui-button:active:not(:disabled) { background: var(--ui-pressed, var(--color-pressed)); border-color: currentColor; }
 .ui-button[aria-pressed='true'], .ui-primary {
-  --ui-surface: var(--color-index-text);
-  --ui-ink: var(--color-content-surface);
-  --ui-border: var(--color-index-text);
-  --ui-hover: #405671;
-  --ui-pressed: #33465d;
+  --ui-surface: var(--color-text);
+  --ui-ink: var(--color-background);
+  --ui-border: var(--color-text);
+  --ui-hover: #393939;
+  --ui-pressed: #000;
 }
 .ui-button:disabled { opacity: 0.46; cursor: default; }
 .ui-icon-button { inline-size: var(--control-size); padding: 0; flex: none; }
@@ -41,7 +41,7 @@
   text-underline-offset: 0.24em;
 }
 .ui-link:hover { color: var(--color-text); }
-.ui-link:active { color: var(--color-print-mark); }
+.ui-link:active { color: var(--color-text); }
 .ui-link .line-icon { inline-size: 0.9em; block-size: 0.9em; }
 
 [data-tooltip] { position: relative; }
@@ -52,7 +52,7 @@
   inline-size: max-content;
   max-inline-size: 14rem;
   padding: 0.3rem 0.55rem;
-  border: 1px solid #565b57;
+  border: 1px solid var(--color-index-text);
   background: var(--color-text);
   color: var(--color-content-surface);
   font: var(--text-meta) / 1.4 var(--font-sans);
@@ -122,7 +122,7 @@ details[open] > [data-tooltip]::after { visibility: hidden; }
 }
 .site-brand-mark span {
   position: absolute;
-  color: var(--color-print-mark);
+  color: var(--color-index-text);
   inset: auto 0.18rem 0.12rem auto;
 }
 .site-brand-text { display: grid; gap: 0.1rem; line-height: 1.25; }
@@ -157,7 +157,7 @@ details[open] > [data-tooltip]::after { visibility: hidden; }
 .site-contact[aria-current] {
   --ui-border: var(--color-index-text);
   --ui-ink: var(--color-index-text);
-  --ui-surface: #eae8df;
+  --ui-surface: var(--color-secondary-surface);
 }
 .ui-project-number {
   border-inline-end: 1px solid var(--color-border);

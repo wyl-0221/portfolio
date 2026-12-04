@@ -1,15 +1,16 @@
 :root {
-  --color-background: #F2EFE7;
-  --color-secondary-surface: #DDD8CA;
-  --color-text: #292E2B;
-  --color-accent: #7488AB;
-  --color-content-surface: #FCFAF4;
+  --color-background: #FFFFFF;
+  --color-secondary-surface: #F2F2F2;
+  --color-text: #202020;
+  --color-accent: #606060;
+  --color-content-surface: #FAFAFA;
   --color-focus: var(--color-text);
-  --color-border: #CFC7B8;
-  --color-tag-paper: #D4CBB8;
-  --color-index-text: #526B89;
-  --color-print-mark: #A44D39;
-  --paper-ui: #F5F1E8;
+  --color-border: #D0D0D0;
+  --color-tag-paper: #E6E6E6;
+  --color-index-text: #565656;
+  --paper-ui: #FFFFFF;
+  --color-hover: #EBEBEB;
+  --color-pressed: #D9D9D9;
   --texture-paper: url('/textures/paper-fibers.webp');
 
   --font-sans: "Inter Variable", "Noto Sans SC Variable", system-ui, "Microsoft YaHei", sans-serif;
@@ -39,7 +40,7 @@
 
   --border-width: 1px;
   --radius: 0px;
-  --shadow-overlay: 0 0.375rem 1.5rem rgb(48 54 49 / 12%);
+  --shadow-overlay: 0 0.375rem 1.5rem rgb(0 0 0 / 12%);
   --layer-content: 0;
   --layer-nav: 10;
   --layer-overlay: 20;

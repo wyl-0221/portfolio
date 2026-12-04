@@ -1,6 +1,6 @@
 .site-frame:not(.explorer-frame) {
   min-block-size: 100svh;
-  background: linear-gradient(rgb(242 239 231 / 95%), rgb(242 239 231 / 95%)), var(--texture-paper);
+  background: var(--color-background);
 }
 .site-frame:not(.explorer-frame) > main {
   inline-size: min(100%, 78rem);
@@ -87,7 +87,7 @@
   border-inline-start: 1px solid var(--color-border);
   padding-inline-start: 0.58rem;
 }
-.case-film video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 72svh; background: #242722; }
+.case-film video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 72svh; background: var(--color-text); }
 .case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.2rem; }
 .case-gallery > .case-image:first-child { grid-column: 1 / -1; }
 .case-gallery[data-layout] {
@@ -123,7 +123,7 @@
 .case-neighbors a { display: grid; gap: 0.2rem; text-underline-offset: 0.25em; }
 .case-neighbors small { color: var(--color-index-text); }
 .case-image-dialog { inline-size: min(96vw, 76rem); max-block-size: 94svh; background: var(--color-background); color: var(--color-text); border: 1px solid var(--color-border); padding: clamp(0.75rem, 2vw, 1.4rem); }
-.case-image-dialog::backdrop { background: rgb(39 35 27 / 68%); }
+.case-image-dialog::backdrop { background: rgb(0 0 0 / 68%); }
 .case-image-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-block-end: 0.6rem; }
 .case-image-dialog header p { margin: 0; }
 .case-image-dialog img { display: block; inline-size: 100%; max-block-size: 75svh; object-fit: contain; }

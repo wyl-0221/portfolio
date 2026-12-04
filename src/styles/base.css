@@ -4,8 +4,11 @@ body {
   margin: 0;
   background: var(--color-background);
   color: var(--color-text);
+  accent-color: var(--color-text);
   font: var(--weight-regular) var(--text-body) / var(--line-body) var(--font-sans);
 }
+
+::selection { background: var(--color-pressed); color: var(--color-text); }
 
 a {
   color: inherit;
@@ -91,7 +94,7 @@ figcaption { font-size: var(--text-label); }
   inline-size: min(82vw, 48rem);
   max-inline-size: 100%;
   aspect-ratio: 16 / 9;
-  background: #18201d;
+  background: var(--color-text);
 }
 
 .case-video figcaption,
