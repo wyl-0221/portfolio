@@ -15,6 +15,14 @@ import './styles/exhibit-preview.css';
 import './styles/editorial.css';
 import './styles/publication.css';
 
+// The static host also serves explicit index.html URLs for directory routes.
+// Normalize them before the router reads the location, keeping search and hash.
+const entryUrl = new URL(window.location.href);
+if (entryUrl.pathname.endsWith('/index.html')) {
+  entryUrl.pathname = entryUrl.pathname.slice(0, -'index.html'.length);
+  window.history.replaceState(window.history.state, '', entryUrl);
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
