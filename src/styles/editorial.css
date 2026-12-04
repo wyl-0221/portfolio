@@ -162,3 +162,6 @@ body:has(.case-image-dialog[open]) { overflow: hidden; }
   .case-gallery[data-layout] { --gallery-columns: 2; grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr)); }
   .case-gallery[data-layout='phone'] { --gallery-columns: 3; }
 }
+
+[data-case-images='pending'] figure.case-image :is(button, video) { visibility: hidden; }
+.case-image-loading { color: var(--color-index-text); font-size: var(--text-label); }

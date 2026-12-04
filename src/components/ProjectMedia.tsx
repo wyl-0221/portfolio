@@ -5,6 +5,10 @@ import { publicAsset } from '../publicAsset';
 
 const previews: Readonly<Record<string, string>> = previewPaths;
 
+export function projectPreviewSource(src: string) {
+  return publicAsset(previews[src] ?? src);
+}
+
 export function ProjectMedia({ cover, eager = false, preview = false, size }: {
   cover: ProjectCover;
   eager?: boolean;

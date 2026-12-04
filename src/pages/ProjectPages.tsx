@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import type { CaseGallery, CaseStudy, CaseVisual, Project } from '../../data/types';
 import { projects } from '../../data/projects';
@@ -7,6 +7,7 @@ import { ProjectDemoLink } from '../components/ProjectDemoLink';
 import { PageMetadata } from '../components/PageMetadata';
 import { publicAsset } from '../publicAsset';
 import { CaseImage, ImageDialog } from '../components/case/CaseImage';
+import { useCaseImageBatch } from '../components/case/useCaseImageBatch';
 import { RoamCase } from './RoamCase';
 
 const chapterLabels = {
@@ -50,6 +51,8 @@ function DesignSpec({ spec, onExpand }: {
 
 function CaseDocument({ project, previous, next }: { project: Project; previous?: Project; next?: Project }) {
   const { search } = useLocation();
+  const article = useRef<HTMLElement>(null);
+  const imagesReady = useCaseImageBatch(article);
   const [enlarged, setEnlarged] = useState<CaseVisual | null>(null);
   const { cover, video, caseStudy } = project;
   const chapters = (Object.keys(chapterLabels) as (keyof typeof chapterLabels)[])
@@ -63,7 +66,7 @@ function CaseDocument({ project, previous, next }: { project: Project; previous?
     .filter(({ visuals }) => visuals.length > 0);
   const processVisual = caseStudy?.processVisual?.cover.status === 'ready' ? caseStudy.processVisual : undefined;
   return (
-    <article className="editorial-page case-page">
+    <article className="editorial-page case-page" ref={article} data-case-images={imagesReady ? "ready" : "pending"}>
       <PageMetadata title={project.title} description={project.summary} />
       <header className="editorial-head case-heading">
         <div><p className="editorial-kicker">{project.category}</p><h1>{project.title}</h1><p>{project.summary}</p></div>
@@ -72,6 +75,7 @@ function CaseDocument({ project, previous, next }: { project: Project; previous?
           <Link className="ui-link" to={{ pathname: '/index', search }}>返回作品档案</Link>
         </div>
       </header>
+      {!imagesReady && <p className="case-image-loading" role="status">正在准备项目图版…</p>}
       {video ? (
         <figure className="case-image case-film">
           <video controls playsInline preload="metadata" src={publicAsset(video.src)}

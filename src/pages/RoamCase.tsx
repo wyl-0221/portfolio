@@ -14,10 +14,12 @@ import {
 } from '../components/case/CaseEditorial';
 import { CaseImage, ImageDialog } from '../components/case/CaseImage';
 import { InteractionWalkthrough } from '../components/case/InteractionWalkthrough';
+import { useCaseImageBatch } from '../components/case/useCaseImageBatch';
 import { PageMetadata } from '../components/PageMetadata';
 import '../styles/editorial-case.css';
 
 const [opening, challenge, research, strategy, interaction, crossPlatform, evolution, system, outcome] = roamChapters;
+const walkthroughPlates = walkthrough.flatMap(({ visuals }) => visuals.map(({ cover }) => cover));
 const [appGallery, webGallery, lowGallery, components] = roamGalleries;
 const archive = archiveEdition.number + ' / ' + (exhibits.find(({ slug }) => slug === 'roam')?.number ?? '');
 
@@ -25,6 +27,7 @@ export function RoamCase({ project, previous, next }: { project: Project; previo
   const { search, hash } = useLocation();
   const [expanded, setExpanded] = useState<CaseVisual | null>(null);
   const article = useRef<HTMLElement>(null);
+  const imagesReady = useCaseImageBatch(article, walkthroughPlates);
   const study = project.caseStudy;
   const cover = project.cover.status === 'ready'
     ? { ...roamScreen('cover', '图 01a · 跨端主视觉，网页工作台与手机界面'), cover: project.cover }
@@ -38,8 +41,9 @@ export function RoamCase({ project, previous, next }: { project: Project; previo
   }, [hash]);
 
   return (
-    <article className="editorial-case roam-case" ref={article}>
+    <article className="editorial-case roam-case" ref={article} data-case-images={imagesReady ? "ready" : "pending"}>
       <PageMetadata title="ROAM · 一起漫游" description={project.summary} />
+      {!imagesReady && <p className="case-image-loading" role="status">正在准备项目图版…</p>}
       <CaseHero chapter={opening} project={project} archive={archive} headline={roamOpening.headline}
         subtitle={roamOpening.name} goal={roamOpening.goal} search={search} visual={cover} insert={roamScreen('app-saved-places', '图 01b · 共享收藏', 'scroll')} onExpand={setExpanded}>
         <div id="role">
