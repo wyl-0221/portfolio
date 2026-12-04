@@ -53,9 +53,9 @@ export const competitiveNotes = [
 ];
 
 export const priorities = [
-  { level: 'P0', title: '协作主链', text: '创建和邀请、共享收藏、偏好表达与汇总、地图和时间轴、发布与同步。' },
-  { level: 'P1', title: '增强规划', text: '权限、时间冲突提示、版本对比与费用协作纳入后续规划。' },
-  { level: 'P2', title: '扩展情境', text: 'AI 行程建议、附近推荐与旅行回顾留作扩展方向。' },
+  { level: 'P0', title: '协作主链', tasks: ['创建和邀请', '共享收藏', '偏好表达与汇总', '地图和时间轴', '发布与同步'] },
+  { level: 'P1', title: '增强规划', stage: '后续规划', tasks: ['权限', '时间冲突提示', '版本对比', '费用协作'] },
+  { level: 'P2', title: '扩展情境', stage: '扩展方向', tasks: ['AI 行程建议', '附近推荐', '旅行回顾'] },
 ];
 
 export const opportunityMap = [
@@ -100,8 +100,10 @@ export const walkthrough: readonly WalkthroughStep[] = [
 export const sharedProjectObjects = ['成员', '地点与收藏', '偏好与投票', '每日行程', '变更记录'];
 
 export const platformRoles = [
-  { name: 'App', title: '协作与旅途中查看', work: '发现并收藏地点、逐地点表达偏好、查看当天行程与变更。', visuals: plates('app-itinerary-overview') },
-  { name: 'Web', title: '规划与偏好对照', work: '从共享收藏拖入时间轴、结合地图校对路线，并对照成员偏好。', visuals: plates('web-map') },
+  { name: 'App', title: '协作与旅途中查看', work: '发现并收藏地点、逐地点表达偏好、查看当天行程与变更。',
+    tasks: ['收藏地点', '表达偏好', '查看行程与变更'], visuals: plates('app-itinerary-overview') },
+  { name: 'Web', title: '规划与偏好对照', work: '从共享收藏拖入时间轴、结合地图校对路线，并对照成员偏好。',
+    tasks: ['地图与时间轴编排', '校对路线', '对照成员偏好'], visuals: plates('web-map') },
 ];
 
 export const evolutions = [

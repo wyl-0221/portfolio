@@ -2,18 +2,19 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { archiveEdition, exhibits } from '../../data/explorer';
 import {
-  competitiveNotes, evolutions, iterationPair, journey, limitations, opportunityMap, personas,
-  platformRoles, priorities, researchPlates, roamChapters, roamOpening, sharedProjectObjects, walkthrough,
+  competitiveNotes, evolutions, iterationPair, journey, limitations, personas,
+  platformRoles, researchPlates, roamChapters, roamOpening, walkthrough,
 } from '../../data/roam-editorial';
 import { roamGalleries, roamScreen } from '../../data/roam-ui';
 import type { CaseVisual, Project } from '../../data/types';
 import { CaseContents } from '../components/case/CaseContents';
 import {
   BeforeAfterCompare, CaseHero, DesignSystemGallery, EditorialGallery, EditorialSection,
-  InsightMapping, NextProject, ProjectMeta,
+  NextProject, ProjectMeta,
 } from '../components/case/CaseEditorial';
 import { CaseImage, ImageDialog } from '../components/case/CaseImage';
 import { InteractionWalkthrough } from '../components/case/InteractionWalkthrough';
+import { RoamStrategy } from '../components/case/RoamStrategy';
 import { useCaseImageBatch } from '../components/case/useCaseImageBatch';
 import { PageMetadata } from '../components/PageMetadata';
 import '../styles/editorial-case.css';
@@ -94,19 +95,8 @@ export function RoamCase({ project, previous, next }: { project: Project; previo
               </details>
             </div>
           </EditorialSection>
-          <EditorialSection chapter={strategy} title="多人协作的产品结构" lead={study?.decisions}>
-            <div className="editorial-shared-project" id="decisions">
-              <h3>同一个旅行项目</h3>
-              <p>App 与 Web 共用这些信息，参与者和组织者从各自的任务入口访问。</p>
-              <ul>{sharedProjectObjects.map((item) => <li key={item}>{item}</li>)}</ul>
-            </div>
-            <InsightMapping rows={opportunityMap} />
-            <div className="editorial-priorities">
-              <h3>设计阶段的需求优先级</h3>
-              <dl>{priorities.map(({ level, title, text }) => (
-                <div key={level}><dt><span>{level}</span>{title}</dt><dd>{text}</dd></div>
-              ))}</dl>
-            </div>
+          <EditorialSection chapter={strategy} title="多人协作的产品结构">
+            <RoamStrategy />
           </EditorialSection>
 
           <EditorialSection chapter={interaction} title="从邀请到行程同步"

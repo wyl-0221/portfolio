@@ -56,20 +56,6 @@ export function EditorialSection({ chapter, title, lead, children }: {
   );
 }
 
-export function InsightMapping({ rows }: {
-  rows: readonly { issue: string; opportunity: string; mechanism: string }[];
-}) {
-  if (!rows.length) return null;
-  return (
-    <div className="editorial-mapping">
-      <h3>从问题到产品机制</h3>
-      <ol>{rows.map(({ issue, opportunity, mechanism }) => <li key={issue}>
-        <span>{issue}</span><span>{opportunity}</span><strong>{mechanism}</strong>
-      </li>)}</ol>
-    </div>
-  );
-}
-
 export function EditorialGallery({ gallery, onExpand, layout }: {
   gallery?: CaseGallery;
   onExpand: ExpandPlate;
