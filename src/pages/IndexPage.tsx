@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
-import { archiveEdition } from '../../data/explorer';
 import { archiveEntries, archiveGroups, readArchiveGroup } from '../../data/contact-sheet';
 import type { ArchiveGroup } from '../../data/contact-sheet';
 import { ContactSheetEntry } from '../components/index/ContactSheetEntry';
@@ -12,8 +11,8 @@ import '../styles/contact-sheet.css';
 
 type View = 'grid' | 'list';
 const groups = Object.keys(archiveGroups) as ArchiveGroup[];
-const filters = [{ zh: '全部作品', en: 'All Works', group: undefined },
-  ...groups.map((group) => ({ ...archiveGroups[group], group }))];
+const filters = [{ label: '全部作品', group: undefined },
+  ...groups.map((group) => ({ label: archiveGroups[group], group }))];
 const views: readonly { id: View; label: string; icon: 'grid' | 'index' }[] = [
   { id: 'grid', label: '网格', icon: 'grid' },
   { id: 'list', label: '列表', icon: 'index' },
@@ -58,7 +57,6 @@ export function IndexPage() {
       <PageMetadata title="作品档案" description="按设计领域浏览王右琳的作品，支持网格和列表视图，并直达完整案例。" />
       <header className="archive-mast">
         <div className="archive-folio">
-          <p className="editorial-kicker" lang="en">Contact Sheet <span>{archiveEdition.number} / {archiveEdition.year}</span></p>
           <Link className="ui-link archive-return" to="/"><LineIcon name="previous" /> 回到空间探索</Link>
         </div>
         <div className="archive-mast-body">
@@ -72,11 +70,10 @@ export function IndexPage() {
       </header>
       <div className="archive-toolbar">
         <div className="archive-filters" ref={filtersBar} role="group" aria-label="按设计领域筛选">
-          {filters.map(({ zh, en, group: filter }) => (
-            <button key={en} className="ui-button archive-filter" type="button" aria-pressed={filter === group}
+          {filters.map(({ label, group: filter }) => (
+            <button key={filter ?? 'all'} className="ui-button archive-filter" type="button" aria-pressed={filter === group}
               aria-controls="archive-results" onClick={() => update(filter, view)}>
-              <span lang="en">{en}</span>
-              <span className="archive-filter-zh">{zh}<span className="archive-filter-count">{entriesFor(filter).length}</span></span>
+              <span>{label}<span className="archive-filter-count">{entriesFor(filter).length}</span></span>
             </button>
           ))}
         </div>
@@ -91,7 +88,7 @@ export function IndexPage() {
       <section id="archive-results" aria-label="项目结果">
         <p className="visually-hidden" role="status">{visible.length} 项作品</p>
         {view === 'list' && visible.length > 0 && <div className="archive-list-head" aria-hidden="true">
-          <span>编号</span><span>图版</span><span>项目</span><span>设计领域</span><span>成果形式</span>
+          <span>编号</span><span>图版</span><span>项目</span><span>设计领域</span>
         </div>}
         <ul className="archive-entries" ref={list} data-view={view} data-filtered={!!group}
           style={{ '--filtered-span': visible.length <= 2 ? 6 : 4 } as CSSProperties}>

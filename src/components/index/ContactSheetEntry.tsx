@@ -19,9 +19,8 @@ export function ContactSheetEntry({ entry, search, eager }: { entry: Entry; sear
         <h2 className="archive-entry-title" id={id}>{project.title}</h2>
         <span className="archive-discipline">
           <span className="archive-specialty">{project.category}</span>
-          <span className="archive-domain">{archiveGroups[group].zh}</span>
+          <span className="archive-domain">{archiveGroups[group]}</span>
         </span>
-        <span className="archive-format" lang="en">{layout?.format}</span>
         <span className="archive-arrow"><LineIcon name="next" /></span>
       </Link>
       {project.demo && <a className="archive-demo ui-link" href={project.demo.url} target="_blank" rel="noopener noreferrer"

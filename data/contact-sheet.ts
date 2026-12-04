@@ -3,10 +3,10 @@ import { projects } from './projects';
 import type { ProjectCategory } from './types';
 
 export const archiveGroups = {
-  'product-ux': { zh: '产品与体验', en: 'Product & UX' },
-  'digital-experience': { zh: '数字体验', en: 'Digital Experience' },
-  'visual-brand': { zh: '品牌与视觉', en: 'Visual & Brand' },
-  'creative-experiments': { zh: '创意实验', en: 'Creative Experiments' },
+  'product-ux': '产品与体验',
+  'digital-experience': '数字体验',
+  'visual-brand': '品牌与视觉',
+  'creative-experiments': '创意实验',
 } as const;
 
 export type ArchiveGroup = keyof typeof archiveGroups;
@@ -25,19 +25,18 @@ const groupForCategory: Record<ProjectCategory, ArchiveGroup> = {
 interface PlateLayout {
   span: number;
   ratio: number;
-  format: string;
 }
 
 // Array order defines the reading order; project content lives in projects.ts.
 const plates = [
-  ['roam', { span: 6, ratio: 2400 / 1234, format: 'App + Web' }],
-  ['morphe', { span: 6, ratio: 1800 / 925, format: 'Interactive Website' }],
-  ['poppiq', { span: 4, ratio: 2048 / 1152, format: 'Campaign + Packaging' }],
-  ['tact-90', { span: 4, ratio: 586 / 382, format: 'Hardware + App' }],
-  ['lugou-bridge-lions', { span: 4, ratio: 2236 / 1570, format: 'Character + Merchandise' }],
-  ['maritime-silk-road', { span: 5, ratio: 1800 / 925, format: 'Interactive Website' }],
-  ['elevator-negotiation', { span: 3, ratio: 1600 / 960, format: 'Web Game' }],
-  ['the-last-amusement-park', { span: 4, ratio: 1280 / 524, format: 'Animated Short' }],
+  ['roam', { span: 6, ratio: 2400 / 1234 }],
+  ['morphe', { span: 6, ratio: 1800 / 925 }],
+  ['poppiq', { span: 4, ratio: 2048 / 1152 }],
+  ['tact-90', { span: 4, ratio: 586 / 382 }],
+  ['lugou-bridge-lions', { span: 4, ratio: 2236 / 1570 }],
+  ['maritime-silk-road', { span: 5, ratio: 1800 / 925 }],
+  ['elevator-negotiation', { span: 3, ratio: 1600 / 960 }],
+  ['the-last-amusement-park', { span: 4, ratio: 1280 / 524 }],
 ] as const satisfies ReadonlyArray<readonly [string, PlateLayout]>;
 
 const layouts = new Map<string, PlateLayout>(plates);
