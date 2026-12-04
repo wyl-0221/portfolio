@@ -10,7 +10,7 @@ export function CaseImage({ visual, onExpand, eager = false }: {
   return (
     <figure className="case-image" data-format={visual.size && visual.size[0] > visual.size[1] ? 'horizontal' : undefined}>
       <button type="button" onClick={() => onExpand(visual)} aria-label={`放大查看：${visual.caption}`}>
-        <ProjectMedia cover={visual.cover} size={visual.size} eager={eager} />
+        <ProjectMedia cover={visual.cover} size={visual.size} eager={eager} preview />
         <span aria-hidden="true"><LineIcon name="expand" /> 放大</span>
       </button>
       <figcaption>{visual.caption}</figcaption>

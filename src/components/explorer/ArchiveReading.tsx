@@ -148,7 +148,7 @@ export function ArchiveReading({ project, number, samples, origin, onExit }: Pro
           <div className="reading-spread">
             <figure className="reading-figure">
               <div className="reading-media" id="reading-sample" data-sequence={sample.media.length > 1 || undefined}>
-                {sample.media.map((cover) => <ProjectMedia key={cover.src} cover={cover} eager />)}
+                {sample.media.map((cover) => <ProjectMedia key={cover.src} cover={cover} eager preview />)}
               </div>
               <figcaption className="reading-sample-index">
                   <p aria-live="polite" aria-atomic="true">
