@@ -18,6 +18,7 @@ const groupForCategory: Record<ProjectCategory, ArchiveGroup> = {
   数字叙事: 'digital-experience',
   新闻游戏: 'digital-experience',
   商业视觉设计: 'visual-brand',
+  信息可视化: 'visual-brand',
   '文创 IP 设计': 'visual-brand',
   'AI 动画制作': 'creative-experiments',
 };
@@ -34,9 +35,10 @@ const plates = [
   ['poppiq', { span: 4, ratio: 2048 / 1152 }],
   ['tact-90', { span: 4, ratio: 586 / 382 }],
   ['lugou-bridge-lions', { span: 4, ratio: 2236 / 1570 }],
-  ['maritime-silk-road', { span: 5, ratio: 1800 / 925 }],
-  ['elevator-negotiation', { span: 3, ratio: 1600 / 960 }],
-  ['the-last-amusement-park', { span: 4, ratio: 1280 / 524 }],
+  ['maritime-silk-road', { span: 6, ratio: 1800 / 925 }],
+  ['elevator-negotiation', { span: 6, ratio: 1600 / 960 }],
+  ['the-last-amusement-park', { span: 6, ratio: 1280 / 524 }],
+  ['dining-table-visualization', { span: 6, ratio: 2172 / 724 }],
 ] as const satisfies ReadonlyArray<readonly [string, PlateLayout]>;
 
 const layouts = new Map<string, PlateLayout>(plates);

@@ -1,4 +1,5 @@
 import type { CaseVisual, Project } from './types';
+import { diningTable } from './dining-table.ts';
 import { poppiq } from './poppiq.ts';
 import { roamDesignSpec, roamGalleries } from './roam-ui.ts';
 
@@ -224,4 +225,5 @@ export const projects: readonly Project[] = [
       ],
     },
   },
+  diningTable,
 ];

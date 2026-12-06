@@ -76,6 +76,10 @@ export const exhibits: readonly ProjectExhibit[] = [
     id: 'project-the-last-amusement-park', slug: 'the-last-amusement-park', number: '06', paper: 'print', angle: 1.4, depth: 1, opening: false,
     variant: 'animation', rect: { x: 963, y: 883, width: 466, height: 239 },
   },
+  {
+    id: 'project-dining-table-visualization', slug: 'dining-table-visualization', number: '09', paper: 'model-sheet', angle: -1.2, depth: 1, opening: false,
+    variant: 'editorial', rect: { x: 1850, y: 902, width: 462, height: 193 },
+  },
 ];
 
 export const fragments: readonly ArchiveFragment[] = [
@@ -220,6 +224,10 @@ export const dossierDetails: Partial<Record<string, { name?: string; format: str
   poppiq: { name: 'POPPIQ 商业视觉', format: '广告主视觉、单品海报与系列样张', ratio: 1.89, additional: ['poppiq/lime-kv.webp', 'poppiq/grape-kv.webp', 'poppiq/shopping-street-led.webp'] },
   'lugou-bridge-lions': { format: '角色设定、文创展板与产品实拍', ratio: 2236 / 1570, additional: ['lugou-bridge-lions/merchandise-sheets.webp'] },
   'the-last-amusement-park': { format: '动画短片与角色场景设定', ratio: 1280 / 524 },
+  'dining-table-visualization': { format: '信息图与像素插画', ratio: 2172 / 724, additional: [
+    'dining-table-visualization/matching-poster.webp', 'dining-table-visualization/needs-poster.webp',
+    'dining-table-visualization/boundary-poster.webp', 'dining-table-visualization/cost-poster.webp',
+  ] },
 };
 
 export const paperItems = [...exhibits, ...fragments];

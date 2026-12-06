@@ -1,4 +1,4 @@
-export type ProjectCategory = '产品设计' | '交互设计' | '数字叙事' | '新闻游戏' | '品牌视觉网站' | 'AI 动画制作' | '文创 IP 设计' | '商业视觉设计';
+export type ProjectCategory = '产品设计' | '交互设计' | '数字叙事' | '新闻游戏' | '品牌视觉网站' | 'AI 动画制作' | '文创 IP 设计' | '商业视觉设计' | '信息可视化';
 
 export type ProjectCover =
   | { status: 'placeholder'; src: string }

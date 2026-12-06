@@ -2,7 +2,7 @@
 
 个人交互设计作品集，面向交互设计和用户体验设计实习求职。以 Spatial Archive × Contact Sheet 组织产品设计、用户研究、交互设计、数字媒体艺术、创意编程和 AI Agent 工作流。访客可从空间探索或结构化档案进入案例。
 
-当前为 Portfolio V1.0。除纸张式 Explorer 外，包含可筛选的 Index、八个项目案例、Lab 与 About。打开或刷新 Explorer 会播放可跳过的档案封套开屏。手机默认显示独立 Contact Sheet。
+当前为 Portfolio V1.0。除纸张式 Explorer 外，包含可筛选的 Index、九个项目案例、Lab 与 About。打开或刷新 Explorer 会播放可跳过的档案封套开屏。手机默认显示独立 Contact Sheet。
 
 ## 运行方式
 
