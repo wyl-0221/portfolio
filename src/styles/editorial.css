@@ -136,14 +136,25 @@
 }
 .case-image-dialog[data-detail='scroll'] img { max-block-size: none; }
 body:has(.case-image-dialog[open]) { overflow: hidden; }
-.lab-entry { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 1.75rem; padding-block: 2rem; border-block-end: 1px solid var(--color-border); }
-.lab-entry h2 { margin-block: 0.4rem 0.6rem; }
-.lab-entry ol { padding-inline-start: 1.4rem; }
+.lab-contents { display: flex; flex-wrap: wrap; gap: 0 1.1rem; border-block-end: 1px solid var(--color-border); }
+.lab-group { padding-block-start: 2rem; scroll-margin-block-start: 1rem; }
+.lab-group > header h2 { margin: 0 0 .45rem; }
+.lab-group > header p { margin: 0; }
+.lab-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.2rem, 4vw, 3.25rem); align-items: start; padding-block: 1.6rem; border-block-end: 1px solid var(--color-border); }
+.lab-entry h3 { margin: 0 0 .45rem; font-size: var(--text-heading); }
+.lab-entry h4 { margin: .95rem 0 .35rem; }
+.lab-entry p { margin: 0; }
+.lab-entry ol { margin: 0; padding-inline-start: 1.4rem; }
+.lab-entry li p { margin-block-start: .12rem; }
+.lab-entry .ui-link { margin-block-start: .35rem; }
 .lab-entry li + li, .about-content li + li { margin-block-start: 0.45rem; }
-.lab-media { display: grid; gap: 0.7rem; }
+.lab-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.lab-media[data-single], .lab-film { grid-column: 1 / -1; }
+.lab-media[data-single] { grid-template-columns: minmax(0, 1fr); }
 .lab-media figure { margin: 0; max-inline-size: none; align-self: start; background: var(--color-content-surface); padding: 0.4rem; }
 .lab-media img { inline-size: 100%; max-block-size: 48svh; object-fit: contain; }
 .lab-media figcaption { margin-block-start: .35rem; color: var(--color-index-text); font-size: var(--text-meta); }
+.lab-film video { display: block; inline-size: 100%; aspect-ratio: 16 / 9; background: var(--color-text); }
 .about-content { max-inline-size: 52rem; }
 .about-content section { padding-block: 1.6rem; border-block-end: 1px solid var(--color-border); }
 .about-content p { margin-block: 0.55rem; }

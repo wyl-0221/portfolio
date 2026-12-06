@@ -1,33 +1,55 @@
 import { Link } from 'react-router';
 import { profile } from '../../data/profile';
-import { labEntries } from '../../data/lab';
+import { labGroups } from '../../data/lab';
 import { projects } from '../../data/projects';
 import { PageMetadata } from '../components/PageMetadata';
-import { ProjectMedia } from '../components/ProjectMedia';
+import { ProjectMedia, projectPreviewSource } from '../components/ProjectMedia';
 import { publicAsset } from '../publicAsset';
 import { LineIcon } from '../components/LineIcon';
 
 export function LabPage() {
   return (
     <div className="editorial-page lab-page">
-      <PageMetadata title="Lab" description="王右琳的信息可视化、AI 辅助创作与网页交互实验。" />
+      <PageMetadata title="Lab" description="王右琳的文生图、图生视频与 Codex 开发记录，收录过程图、方案迭代和最终作品。" />
       <header className="editorial-head">
-        <div><p className="editorial-kicker" lang="en">Lab</p><h1>创意实验</h1><p>记录作品中的方法实验，从拆解饭局匹配，到把图像、声音和指针输入用在具体体验里。</p></div>
+        <div><p className="editorial-kicker" lang="en">Lab</p><h1>AI 创作与开发</h1><p>从生成品牌图像和信息图，到动画制作与网页开发。每个项目记录制作过程、图版证据与设计取舍。</p></div>
         <Link className="ui-link" to="/index">浏览作品档案 <LineIcon name="external" /></Link>
       </header>
-      {labEntries.map((entry) => (
-        <article className="lab-entry" key={entry.id} id={entry.id} aria-labelledby={entry.id + '-title'}>
-          <div>
-            <p className="editorial-kicker">{entry.category}</p>
-            <h2 id={entry.id + '-title'}>{entry.title}</h2>
-            <p>{entry.description}</p>
-            {entry.projectSlug && <Link className="ui-link" to={`/projects/${entry.projectSlug}`}>查看相关项目 <LineIcon name="external" /></Link>}
-          </div>
-          <div className="lab-media">{entry.media.map((cover) => <figure key={cover.src}>
-            <ProjectMedia cover={cover} preview />
-            {cover.status === 'ready' && <figcaption>{cover.alt}</figcaption>}
-          </figure>)}</div>
-        </article>
+      <nav className="lab-contents" aria-label="Lab 章节">
+        {labGroups.map(({ id, title }) => <a className="ui-link" key={id} href={'#' + id}>{title}</a>)}
+      </nav>
+      {labGroups.map((group) => (
+        <section className="lab-group" key={group.id} id={group.id} aria-labelledby={group.id + '-title'}>
+          <header>
+            <h2 id={group.id + '-title'}>{group.title}</h2>
+            <p>{group.description}</p>
+          </header>
+          {group.entries.map((entry) => {
+            const project = projects.find(({ slug }) => slug === entry.projectSlug);
+            return <article className="lab-entry" key={entry.id} id={entry.id} aria-labelledby={entry.id + '-title'}>
+              <div>
+                <h3 id={entry.id + '-title'}>{entry.title}</h3>
+                <p>{entry.description}</p>
+                <h4>制作过程</h4>
+                <ol>{entry.process.map(({ title, text }) => <li key={title}><strong>{title}</strong><p>{text}</p></li>)}</ol>
+                <h4>迭代与对照</h4>
+                <p>{entry.revision}</p>
+                {project && <Link className="ui-link" to={`/projects/${project.slug}`}>查看完整案例 <LineIcon name="next" /></Link>}
+              </div>
+              <div className="lab-media" data-single={entry.media.length === 1 || undefined}>
+                {entry.media.map((cover) => <figure key={cover.src}>
+                  <ProjectMedia cover={cover} preview />
+                  {cover.status === 'ready' && <figcaption>{cover.alt}</figcaption>}
+                </figure>)}
+                {entry.showFilm && project?.video && <figure className="lab-film">
+                  <video controls playsInline preload="none" src={publicAsset(project.video.src)}
+                    poster={projectPreviewSource(project.cover.src)} aria-label={project.video.caption} />
+                  <figcaption>{project.video.caption}</figcaption>
+                </figure>}
+              </div>
+            </article>;
+          })}
+        </section>
       ))}
     </div>
   );
