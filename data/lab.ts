@@ -5,7 +5,6 @@ interface LabEntry {
   category: string;
   title: string;
   description: string;
-  steps: readonly string[];
   media: readonly ProjectCover[];
   projectSlug?: string;
 }
@@ -14,21 +13,29 @@ const media = (src: string, alt: string): ProjectCover => ({ status: 'ready', sr
 
 export const labEntries: readonly LabEntry[] = [
   {
+    id: 'dining-table-graphics', category: '信息可视化',
+    title: '把一次盲盒饭局拆成四张信息图',
+    description: '先用匹配流程图交代陌生人怎么坐到同一桌，再从社交需求、平台把关和付费连接三个角度继续追问。五位像素角色贯穿不同图版，帮助读者辨认同一角色在不同情境中的变化。',
+    media: [
+      media('dining-table-visualization/matching-flow.webp', '从社交偏好到饭局匹配的流程'),
+      media('dining-table-visualization/network-triptych.webp', '三组关系网络展示饭桌上的联系变化'),
+    ],
+    projectSlug: 'dining-table-visualization',
+  },
+  {
     id: 'maritime-generated-art', category: 'AI 图像与网页叙事',
-    title: '让图像服务于海丝网站的叙事',
-    description: '为海上丝绸之路科普网站制作油画风图像，围绕航海氛围与物证展示两种使用场景组织素材。',
-    steps: ['按航线、国家和物证整理内容', '生成油画风场景与器物图像', '将图像放回网页，配合分级导航和双语内容检查阅读'],
+    title: '海丝图像从氛围稿进入网页',
+    description: '油画风港口与帆船用来探索航海叙事的气氛，器物图像用于探索更近距离的观看。把图像和实站图像展览并列，观察画面如何配合导航、分类和内容层级。',
     media: [
       media('lab/maritime-image-study.webp', '雾港与帆船的油画风氛围图'),
-      media('lab/maritime-porcelain-study.webp', '青花器物的 AI 图像实验'),
+      media('maritime-silk-road/02-gallery.webp', '海丝网站的图像展览页面'),
     ],
     projectSlug: 'maritime-silk-road',
   },
   {
     id: 'amusement-park-animation', category: 'AI 辅助动画',
-    title: '从角色与色彩设定到动画成片',
-    description: '《最后的游乐园》设定集记录了 AI 在剧本构想、角色迭代和场景概念中的辅助。本人参与动画绑定、声音与音乐、特效剪辑和合成。',
-    steps: ['建立乐园与废墟的两套色彩', '整理角色动作与场景设定', '通过动画、声音和合成完成镜头'],
+    title: '用两套色彩区分橘猫眼中的世界',
+    description: '《最后的游乐园》团队用 AI 辅助剧本构想、角色迭代和场景概念探索。设定集以冷绿蓝灰区分废墟，以暖金和褪橙表现想象中的乐园。我参与动画与绑定、声音与音乐、特效剪辑与合成。',
     media: [
       media('the-last-amusement-park/color-script.webp', '乐园与废墟的两套色彩脚本'),
       media('the-last-amusement-park/poster.webp', '动画短片中的橘猫与城市废墟'),
@@ -37,16 +44,14 @@ export const labEntries: readonly LabEntry[] = [
   },
   {
     id: 'codex-archive', category: 'Codex Agent 开发',
-    title: '把作品档案做成可验证的网页',
-    description: '为这个作品集设定真实素材、稳定展品标识和纸张交互约束，再用 Codex 实现与检查档案预览、项目分区及键盘操作。',
-    steps: ['明确素材来源、页面范围与验收点', '复用项目数据与展品坐标实现交互', '检查素材加载、手机布局与退出聚焦后的焦点恢复'],
+    title: '用 Codex 实现和检查空间档案',
+    description: '把同一组作品接入空间画布、目录和详情页，再在浏览器里检查图版切换、手机排版与键盘操作。验收画面记录了 TACT-90 的档案预览，关闭预览后可以接着探索画布。',
     media: [media('lab/codex-archive-review.webp', '用浏览器验收 TACT-90 档案样张翻页与聚焦状态')],
   },
   {
     id: 'morphe-fold-field', category: '创意编程',
-    title: '允许读者干预的品牌线场',
-    description: 'MORPHÉ 官网用折叠线场作为动态品牌语言。访客可以移动或拖拽改变它，并暂停持续动效。',
-    steps: ['建立品牌字标与折叠线场的视觉关系', '将指针输入映射到线场变化', '保留暂停控制，便于静态阅读品牌内容'],
+    title: '让指针改变 MORPHÉ 的折叠线场',
+    description: '官网把折叠、弯曲和回弹变成可操作的品牌图形。访客可以移动指针或拖拽改变线场，也可以暂停动效，再到识别章节对照由三道折线构成的静态标记。',
     media: [media('morphe/website-cover.webp', 'MORPHÉ 官网首屏的生成式折叠线场')],
     projectSlug: 'morphe',
   },

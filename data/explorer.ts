@@ -74,11 +74,11 @@ export const exhibits: readonly ProjectExhibit[] = [
   },
   {
     id: 'project-the-last-amusement-park', slug: 'the-last-amusement-park', number: '06', paper: 'print', angle: 1.4, depth: 1, opening: false,
-    variant: 'animation', rect: { x: 963, y: 883, width: 466, height: 239 },
+    variant: 'animation', rect: { x: 1850, y: 902, width: 466, height: 239 },
   },
   {
     id: 'project-dining-table-visualization', slug: 'dining-table-visualization', number: '09', paper: 'model-sheet', angle: -1.2, depth: 1, opening: false,
-    variant: 'editorial', rect: { x: 1850, y: 902, width: 462, height: 193 },
+    variant: 'editorial', rect: { x: 963, y: 883, width: 466, height: 239 },
   },
 ];
 
@@ -148,22 +148,22 @@ export const fragments: readonly ArchiveFragment[] = [
   },
   {
     id: 'cat-expressions', projectId: 'the-last-amusement-park', crossReference: true, label: '橘猫 · 表情设定', paper: 'model-sheet', angle: 4, depth: 2,
-    rect: { x: 882, y: 856, width: 99, height: 76 },
+    rect: { x: 2213, y: 1169, width: 99, height: 76 },
     media: [image('the-last-amusement-park/cat-expressions.webp', '《最后的游乐园》橘猫的表情和头部设定细节')],
   },
   {
     id: 'cat-turnaround', projectId: 'the-last-amusement-park', source: '原画设定集 · 第 14 页', label: '《最后的游乐园》· 橘猫设定', paper: 'model-sheet', angle: -3.4, depth: 1,
-    rect: { x: 1470, y: 1140, width: 259, height: 181 },
+    rect: { x: 1911, y: 1168, width: 259, height: 181 },
     media: [image('the-last-amusement-park/cat-turnaround.webp', '橘猫的正面、侧面、背面与表情设定页')],
   },
   {
     id: 'animation-hand-drawn-drafts', projectId: 'the-last-amusement-park', source: '原画设定集 · 第 17 页', label: '《最后的游乐园》· 手绘草稿', paper: 'model-sheet', angle: -2,
-    rect: { x: 926, y: 1165, width: 341, height: 237 },
+    rect: { x: 1480, y: 1114, width: 341, height: 237 },
     media: [image('the-last-amusement-park/hand-drawn-drafts.webp', '游乐园短片的街巷、礼堂与楼梯等场景手绘线稿')],
   },
   {
     id: 'animation-architecture-draft', projectId: 'the-last-amusement-park', label: '《最后的游乐园》· 建筑线稿', paper: 'draft', angle: 4.7,
-    rect: { x: 1281, y: 1276, width: 216, height: 157 },
+    rect: { x: 1740, y: 1380, width: 216, height: 157 },
     media: [image('the-last-amusement-park/architecture-linework.webp', '动画设定集里的街道透视与建筑立面线稿')],
   },
   {

@@ -143,6 +143,7 @@ body:has(.case-image-dialog[open]) { overflow: hidden; }
 .lab-media { display: grid; gap: 0.7rem; }
 .lab-media figure { margin: 0; max-inline-size: none; align-self: start; background: var(--color-content-surface); padding: 0.4rem; }
 .lab-media img { inline-size: 100%; max-block-size: 48svh; object-fit: contain; }
+.lab-media figcaption { margin-block-start: .35rem; color: var(--color-index-text); font-size: var(--text-meta); }
 .about-content { max-inline-size: 52rem; }
 .about-content section { padding-block: 1.6rem; border-block-end: 1px solid var(--color-border); }
 .about-content p { margin-block: 0.55rem; }
@@ -150,6 +151,7 @@ body:has(.case-image-dialog[open]) { overflow: hidden; }
 .about-capabilities { margin-block: 0.8rem 0; display: grid; gap: 0.8rem; }
 .about-capabilities dt { font-weight: var(--weight-semibold); }
 .about-capabilities dd { margin-inline: 0; }
+.about-projects { display: flex; flex-wrap: wrap; gap: 0 .85rem; font-size: var(--text-label); }
 .contact-links a { overflow-wrap: anywhere; }
 @media (max-width: 54rem) {
   .case-layout { grid-template-columns: minmax(0, 1fr); }

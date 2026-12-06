@@ -6,7 +6,7 @@ function visual(stem: string, caption: string, size: NonNullable<CaseVisual['siz
 
 export const diningTable: Project = {
   slug: 'dining-table-visualization',
-  title: '饭桌可视化',
+  title: '盲盒饭局信息可视化',
   category: '信息可视化',
   summary: '一组以像素插画与信息图呈现城市青年饭桌社交的作品，围绕算法匹配、社交需求、平台边界与付费连接展开。',
   cover: visual('table-triptych', '三幕餐桌社交变奏', [2172, 724]).cover,
