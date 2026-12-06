@@ -60,14 +60,16 @@
   transform: translate(-7%, -11%) rotate(-6deg);
 }
 
-:is([data-preview='morphe'], [data-preview='lugou-bridge-lions']) .exhibit-preview {
+:is([data-preview='morphe'], [data-preview='lugou-bridge-lions'],
+    [data-preview='poppiq'], [data-preview='dining-table-visualization']) .exhibit-preview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
-  opacity: calc(var(--drawer-open, 0) * var(--archive-context, 1));
+  opacity: calc(var(--drawer-open, 0) * var(--drawer-context, var(--archive-context, 1)));
   transition: opacity 160ms ease-out;
 }
-:is([data-preview='morphe'], [data-preview='lugou-bridge-lions']) .exhibit-preview-print {
+:is([data-preview='morphe'], [data-preview='lugou-bridge-lions'],
+    [data-preview='poppiq'], [data-preview='dining-table-visualization']) .exhibit-preview-print {
   box-shadow: 1px 3px 7px rgb(0 0 0 / 17%);
   transform: translate(calc(var(--drawer-open, 0) * var(--pull-x, 0%)),
     calc(var(--drawer-open, 0) * var(--pull-y, 0%))) rotate(calc(var(--drawer-open, 0) * var(--pull-angle)));
@@ -100,25 +102,54 @@
   --pull-angle: 3deg;
 }
 
+:is([data-preview='poppiq'], [data-preview='dining-table-visualization']) {
+  --drawer-context: 1;
+}
+[data-preview='poppiq'] .exhibit-preview {
+  inset: auto 15% 12% auto;
+  width: 48%;
+}
+[data-preview='poppiq'] .exhibit-preview-print {
+  aspect-ratio: 0.73;
+  --pull-y: 66%;
+  --pull-angle: -4deg;
+}
+[data-preview='poppiq'] .exhibit-preview-print:last-child {
+  --pull-y: 81%;
+  --pull-angle: 5deg;
+}
+[data-preview='dining-table-visualization'] .exhibit-preview {
+  inset: auto 4% 10% 24%;
+}
+[data-preview='dining-table-visualization'] .exhibit-preview-print {
+  aspect-ratio: 1.72;
+  --pull-y: 103%;
+  --pull-angle: -4deg;
+}
+[data-preview='dining-table-visualization'] .exhibit-preview-print:last-child {
+  --pull-y: 122%;
+  --pull-angle: 4deg;
+}
+
 .spatial-canvas[data-dragging='false'][data-focusing='false']
-  :is([data-preview='morphe'], [data-preview='lugou-bridge-lions']):has(> .paper-face:focus-visible) {
+  [data-preview]:has(> .paper-face:focus-visible) {
   --drawer-open: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview]:hover { z-index: 5; }
-  .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview]:hover .exhibit-preview { opacity: var(--archive-context); }
+  .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview]:hover .exhibit-preview { opacity: var(--drawer-context, var(--archive-context)); }
   .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview='roam']:hover .exhibit-preview { transform: translate(25%, -35%) rotate(4deg); }
   .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview='tact-90']:hover .exhibit-preview { transform: translate(41%, -18%) rotate(-7deg); }
   .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview='maritime-silk-road']:hover .exhibit-preview { transform: translateY(-61%) rotate(1.5deg); }
   .spatial-canvas[data-dragging='false'][data-focusing='false'] [data-preview='elevator-negotiation']:hover .exhibit-preview { transform: translateX(-59%) rotate(-5deg); }
   .spatial-canvas[data-dragging='false'][data-focusing='false']
-    :is([data-preview='morphe'], [data-preview='lugou-bridge-lions']):hover {
+    [data-preview]:hover {
     --drawer-open: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .exhibit-preview { transition-duration: 0s !important; }
-  :is([data-preview='morphe'], [data-preview='lugou-bridge-lions']) .exhibit-preview-print { transition: none; }
+  .exhibit-preview-print { transition: none; }
 }

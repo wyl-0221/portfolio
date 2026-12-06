@@ -74,7 +74,7 @@ export const exhibits: readonly ProjectExhibit[] = [
   },
   {
     id: 'project-the-last-amusement-park', slug: 'the-last-amusement-park', number: '06', paper: 'print', angle: 1.4, depth: 1, opening: false,
-    variant: 'animation', rect: { x: 1850, y: 902, width: 466, height: 239 },
+    variant: 'animation', rect: { x: 1478, y: 918, width: 390, height: 205 },
   },
   {
     id: 'project-dining-table-visualization', slug: 'dining-table-visualization', number: '09', paper: 'model-sheet', angle: -1.2, depth: 1, opening: false,
@@ -148,22 +148,22 @@ export const fragments: readonly ArchiveFragment[] = [
   },
   {
     id: 'cat-expressions', projectId: 'the-last-amusement-park', crossReference: true, label: '橘猫 · 表情设定', paper: 'model-sheet', angle: 4, depth: 2,
-    rect: { x: 2213, y: 1169, width: 99, height: 76 },
+    rect: { x: 1750, y: 1163, width: 99, height: 76 },
     media: [image('the-last-amusement-park/cat-expressions.webp', '《最后的游乐园》橘猫的表情和头部设定细节')],
   },
   {
     id: 'cat-turnaround', projectId: 'the-last-amusement-park', source: '原画设定集 · 第 14 页', label: '《最后的游乐园》· 橘猫设定', paper: 'model-sheet', angle: -3.4, depth: 1,
-    rect: { x: 1911, y: 1168, width: 259, height: 181 },
+    rect: { x: 1485, y: 1162, width: 239, height: 168 },
     media: [image('the-last-amusement-park/cat-turnaround.webp', '橘猫的正面、侧面、背面与表情设定页')],
   },
   {
     id: 'animation-hand-drawn-drafts', projectId: 'the-last-amusement-park', source: '原画设定集 · 第 17 页', label: '《最后的游乐园》· 手绘草稿', paper: 'model-sheet', angle: -2,
-    rect: { x: 1480, y: 1114, width: 341, height: 237 },
+    rect: { x: 1128, y: 1250, width: 319, height: 222 },
     media: [image('the-last-amusement-park/hand-drawn-drafts.webp', '游乐园短片的街巷、礼堂与楼梯等场景手绘线稿')],
   },
   {
     id: 'animation-architecture-draft', projectId: 'the-last-amusement-park', label: '《最后的游乐园》· 建筑线稿', paper: 'draft', angle: 4.7,
-    rect: { x: 1740, y: 1380, width: 216, height: 157 },
+    rect: { x: 1502, y: 1370, width: 216, height: 157 },
     media: [image('the-last-amusement-park/architecture-linework.webp', '动画设定集里的街道透视与建筑立面线稿')],
   },
   {
@@ -175,7 +175,7 @@ export const fragments: readonly ArchiveFragment[] = [
   {
     id: 'elevator-gameplay', projectId: 'elevator-negotiation', source: '在线演示 · 实站截图',
     label: '电梯游戏 · 居民协商', paper: 'strip', angle: -3,
-    rect: { x: 1477, y: 913, width: 351, height: 126 },
+    rect: { x: 1823, y: 583, width: 316, height: 114 },
     media: [
       image('elevator-negotiation/residents-screen.webp', '电梯游戏的六层居民楼和走访界面'),
       image('elevator-negotiation/live-resident.webp', '电梯游戏中的居民档案和对话入口'),
@@ -284,6 +284,14 @@ export const previewMedia: Partial<Record<string, readonly ProjectCover[]>> = {
     image('elevator-negotiation/resident-sample.webp', '电梯新闻游戏中的三位居民角色样张'),
   ],
   morphe: fragments.filter(({ projectId }) => projectId === 'morphe').flatMap(({ media }) => media),
+  poppiq: [
+    image('poppiq/lime-kv.webp', 'POPPIQ 青柠款单品海报'),
+    image('poppiq/grape-kv.webp', 'POPPIQ 葡萄款单品海报'),
+  ],
+  'dining-table-visualization': [
+    image('dining-table-visualization/character-lineup.webp', '盲盒饭局的五位像素角色'),
+    image('dining-table-visualization/network-triptych.webp', '盲盒饭局三联社交关系网络图'),
+  ],
   'lugou-bridge-lions': [
     image('lugou-bridge-lions/character-left.webp', '卢沟桥狮子 IP 的角色设定展板'),
     image('lugou-bridge-lions/merchandise-photo.webp', '卢沟桥狮子 IP 文创周边实拍'),
