@@ -131,7 +131,13 @@ body:has(.archive-reading[open]) { overflow: hidden; }
 .reading-metadata div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.45rem; padding: 0.25rem 0; }
 .reading-metadata dt { color: var(--color-index-text); font-size: var(--text-meta); }
 .reading-metadata dd { margin: 0; font-size: var(--text-label); }
-.reading-case { display: inline-flex; align-items: center; min-block-size: var(--control-size); font-size: var(--text-label); }
+.reading-case.ui-button {
+  justify-content: space-between;
+  min-inline-size: min(100%, 10.75rem);
+  min-block-size: 3rem;
+  padding-inline: 0.9rem;
+  font-weight: var(--weight-semibold);
+}
 .reading-video { margin-block: 1rem; }
 .reading-video video { display: block; width: 100%; }
 

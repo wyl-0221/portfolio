@@ -193,8 +193,10 @@ export function ArchiveReading({ project, number, samples, origin, onExit }: Pro
                   : <button type="button" className="ui-button" onClick={() => setPlayVideo(true)}>播放动画短片</button>}
               </div>}
               <div className="reading-actions">
-                <ProjectDemoLink demo={project.demo} />
-                <Link className="reading-case ui-link" to={`/projects/${project.slug}`}>查看完整案例</Link>
+                <Link className="reading-case ui-button ui-primary" to={`/projects/${project.slug}`}>
+                  查看完整案例 <LineIcon name="next" />
+                </Link>
+                <ProjectDemoLink demo={project.demo} primary={false} />
               </div>
             </div>
           </div>
